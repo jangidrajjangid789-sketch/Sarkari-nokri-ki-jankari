@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latest Government Jobs 2026 - Sarkari Naukri Ki Jankari</title>
+<meta name="description" content="भारत और राजस्थान की नवीनतम सरकारी नौकरियों, योग्यता, आवेदन तिथि और भर्ती की जानकारी हिंदी में।">
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f6fa;
+color:#222;
+}
+header{
+background:#123b70;
+color:white;
+text-align:center;
+padding:22px 10px;
+}
+nav{
+background:#092b52;
+padding:14px;
+text-align:center;
+}
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+.container{
+max-width:900px;
+margin:20px auto;
+padding:12px;
+}
+h2{color:#123b70}
+.job{
+background:white;
+padding:18px;
+margin-bottom:16px;
+border-radius:9px;
+box-shadow:0 2px 8px #ddd;
+}
+.job h3{color:#075db5}
+footer{
+background:#123b70;
+color:white;
+text-align:center;
+padding:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sarkari Naukri Ki Jankari</h1>
+<p>Latest Government Jobs 2026</p>
+</header>
+
+<nav>
+<a href="./">Home</a>
+<a href="latest-jobs.html">Latest Jobs</a>
+<a href="result.html">Results</a>
+<a href="admit-card.html">Admit Card</a>
+</nav>
+
+<div class="container">
+
+<h2>Latest Government Jobs 2026</h2>
+<p>भारत और राजस्थान की सरकारी भर्तियों की जानकारी यहाँ प्राप्त करें।</p>
+
+<div class="job">
+<h3>राजस्थान सरकारी भर्ती</h3>
+<p>यहाँ राजस्थान की नई सरकारी भर्तियों की जानकारी प्रकाशित की जाएगी।</p>
+<p><b>योग्यता:</b> भर्ती के आधिकारिक नोटिफिकेशन के अनुसार</p>
+<p><b>आवेदन तिथि:</b> आधिकारिक नोटिफिकेशन देखें</p>
+<p><b>आवेदन शुल्क:</b> आधिकारिक नोटिफिकेशन देखें</p>
+<p><b>आधिकारिक वेबसाइट:</b> संबंधित भर्ती की आधिकारिक वेबसाइट देखें।</p>
+</div>
+
+<div class="job">
+<h3>केंद्र सरकार की नौकरियाँ</h3>
+<p>केंद्र सरकार की नई भर्तियों की जानकारी यहाँ प्रकाशित की जाएगी।</p>
+<p>आवेदन करने से पहले आधिकारिक नोटिफिकेशन जरूर पढ़ें।</p>
+</div>
+
+<div class="job">
+<h3>महत्वपूर्ण सूचना</h3>
+<p>इस वेबसाइट पर भर्ती की जानकारी उपलब्ध कराई जाएगी। किसी भी आवेदन से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी की पुष्टि करें।</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Sarkari Naukri Ki Jankari</p>
+</footer>
+
+</body>
+</html>
