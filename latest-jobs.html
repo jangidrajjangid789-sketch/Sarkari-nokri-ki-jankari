@@ -156,5 +156,48 @@ Official Website
 <p><b>जानकारी:</b> आधिकारिक नोटिफिकेशन देखें।</p>
 </div>
 
+
+<script>
+async function loadJobs() {
+  try {
+    const response = await fetch('./jobs.json');
+    const jobs = await response.json();
+
+    const container = document.createElement('section');
+    container.id = 'automatic-jobs';
+    container.innerHTML = '<h2>नई सरकारी भर्तियाँ</h2>';
+
+    if (!Array.isArray(jobs) || jobs.length === 0) {
+      container.innerHTML += '<p>नई भर्ती की जानकारी जल्द अपडेट होगी।</p>';
+    } else {
+      jobs.forEach(job => {
+        const item = document.createElement('article');
+        const title = document.createElement('h3');
+        title.textContent = job.title || 'सरकारी भर्ती';
+        const details = document.createElement('p');
+        details.textContent = job.department || '';
+        item.append(title, details);
+
+        if (job.official_url) {
+          const link = document.createElement('a');
+          link.href = job.official_url;
+          link.textContent = 'आधिकारिक वेबसाइट';
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          item.append(link);
+        }
+
+        container.append(item);
+      });
+    }
+
+    document.body.append(container);
+  } catch (error) {
+    console.error('Jobs load error:', error);
+  }
+}
+loadJobs();
+</script>
 </body>
 </html>
+
