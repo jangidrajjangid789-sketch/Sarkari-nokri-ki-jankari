@@ -1,0 +1,40 @@
+
+{
+  "sources": [
+    {
+      "name": "UPSC",
+      "url": "https://upsc.gov.in/",
+      "category": "Central Government"
+    },
+    {
+      "name": "SSC",
+      "url": "https://ssc.gov.in/",
+      "category": "Central Government"
+    },
+    {
+      "name": "Rajasthan Public Service Commission",
+      "url": "https://rpsc.rajasthan.gov.in/",
+      "category": "Rajasthan Government"
+    },
+    {
+      "name": "Rajasthan Staff Selection Board",
+      "url": "https://rssb.rajasthan.gov.in/",
+      "category": "Rajasthan Government"
+    },
+    {
+      "name": "Railway Recruitment",
+      "url": "https://www.rrbcdg.gov.in/",
+      "category": "Railway"
+    },
+    {
+      "name": "National Career Service",
+      "url": "https://www.ncs.gov.in/",
+      "category": "Government Jobs"
+    },
+    {
+      "name": "India Post",
+      "url": "https://indiapost.gov.in/",
+      "category": "Postal Department"
+    }
+  ]
+}
