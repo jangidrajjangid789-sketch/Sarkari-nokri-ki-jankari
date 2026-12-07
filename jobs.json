@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "title": "UPSC - Official Recruitment Updates",
+    "department": "Central Government",
+    "official_url": "https://upsc.gov.in/",
+    "source": "UPSC",
+    "last_checked": "2026-12-07T06:47:30.754171+00:00"
+  },
+  {
+    "title": "SSC - Official Recruitment Updates",
+    "department": "Central Government",
+    "official_url": "https://ssc.gov.in/",
+    "source": "SSC",
+    "last_checked": "2026-12-07T06:47:30.754184+00:00"
+  },
+  {
+    "title": "Rajasthan Public Service Commission - Official Recruitment Updates",
+    "department": "Rajasthan Government",
+    "official_url": "https://rpsc.rajasthan.gov.in/",
+    "source": "Rajasthan Public Service Commission",
+    "last_checked": "2026-12-07T06:47:30.754186+00:00"
+  },
+  {
+    "title": "Rajasthan Staff Selection Board - Official Recruitment Updates",
+    "department": "Rajasthan Government",
+    "official_url": "https://rssb.rajasthan.gov.in/",
+    "source": "Rajasthan Staff Selection Board",
+    "last_checked": "2026-12-07T06:47:30.754187+00:00"
+  },
+  {
+    "title": "Railway Recruitment - Official Recruitment Updates",
+    "department": "Railway",
+    "official_url": "https://www.rrbcdg.gov.in/",
+    "source": "Railway Recruitment",
+    "last_checked": "2026-12-07T06:47:30.754189+00:00"
+  },
+  {
+    "title": "National Career Service - Official Recruitment Updates",
+    "department": "Government Jobs",
+    "official_url": "https://www.ncs.gov.in/",
+    "source": "National Career Service",
+    "last_checked": "2026-12-07T06:47:30.754190+00:00"
+  },
+  {
+    "title": "India Post - Official Recruitment Updates",
+    "department": "Postal Department",
+    "official_url": "https://indiapost.gov.in/",
+    "source": "India Post",
+    "last_checked": "2026-12-07T06:47:30.754191+00:00"
+  }
+]
