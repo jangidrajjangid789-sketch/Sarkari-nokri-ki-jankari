@@ -24,7 +24,8 @@ POSITIVE = re.compile(
 )
 NEGATIVE = re.compile(
     r"result|answer key|admit card|syllabus|tender|quotation|"
-    r"corrigendum|press release|annual report|recruitment rules|frequently asked questions|\\bfaq\\b",
+    r"corrigendum|press release|annual report|recruitment rules|"
+    r"frequently\\s*asked\\s*questions?|\\bfaq\\b",
     re.I,
 )
 GENERIC = re.compile(r"^(view|download|click here|read more|pdf|english version|hindi version)$", re.I)
@@ -79,7 +80,7 @@ def scrape_source(source, session):
 
         if not POSITIVE.search(combined):
             continue
-        if NEGATIVE.search(combined) or re.search(r"faq|frequently[-_ ]asked", href, re.I):
+        if NEGATIVE.search(combined) or re.search(r"faq|frequently[-_ ]?asked|frequentlyasked", href, re.I):
             continue
         if GENERIC.match(anchor_text) and not POSITIVE.search(context):
             continue
@@ -131,7 +132,8 @@ def main():
     for job in previous:
         if (isinstance(job, dict) and job.get("official_url")
                 and not str(job.get("title", "")).lower().endswith(" - official recruitment updates")
-                and not re.search(r"frequently asked questions|\\bfaq\\b", str(job.get("title", "")), re.I)):
+                and not re.search(r"frequently\\s*asked\\s*questions?|\\bfaq\\b", str(job.get("title", "")), re.I)
+                and not re.search(r"faq|frequently[-_ ]?asked|frequentlyasked", str(job.get("official_url", "")), re.I)):
             by_url[job["official_url"]] = job
 
     for job in discovered:
