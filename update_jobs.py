@@ -24,7 +24,7 @@ POSITIVE = re.compile(
 )
 NEGATIVE = re.compile(
     r"result|answer key|admit card|syllabus|tender|quotation|"
-    r"corrigendum|press release|annual report|recruitment rules",
+    r"corrigendum|press release|annual report|recruitment rules|frequently asked questions|\\bfaq\\b",
     re.I,
 )
 GENERIC = re.compile(r"^(view|download|click here|read more|pdf|english version|hindi version)$", re.I)
@@ -129,7 +129,9 @@ def main():
     by_url = {}
     now = datetime.now(timezone.utc)
     for job in previous:
-        if isinstance(job, dict) and job.get("official_url"):
+        if (isinstance(job, dict) and job.get("official_url")
+                and not str(job.get("title", "")).lower().endswith(" - official recruitment updates")
+                and not re.search(r"frequently asked questions|\\bfaq\\b", str(job.get("title", "")), re.I)):
             by_url[job["official_url"]] = job
 
     for job in discovered:
