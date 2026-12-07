@@ -37,7 +37,7 @@ def load_json(path, fallback):
         return fallback
 
 def clean_text(value):
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 def is_official_link(link, source_url):
     source_host = (urlparse(source_url).hostname or "").lower()
@@ -79,7 +79,7 @@ def scrape_source(source, session):
 
         if not POSITIVE.search(combined):
             continue
-        if NEGATIVE.search(anchor_text):
+        if NEGATIVE.search(combined) or re.search(r"faq|frequently[-_ ]asked", href, re.I):
             continue
         if GENERIC.match(anchor_text) and not POSITIVE.search(context):
             continue
