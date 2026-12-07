@@ -29,6 +29,11 @@
       "name": "India Post Recruitments",
       "category": "Postal Department",
       "url": "https://www.indiapost.gov.in/vacancies/recruitments"
+    },
+    {
+      "name": "Rajasthan Government Recruitment Portal - Department Recruitment",
+      "category": "Rajasthan Government",
+      "url": "https://recruitment.rajasthan.gov.in/departmentrecservlet"
     }
   ]
 }
