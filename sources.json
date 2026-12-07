@@ -1,40 +1,34 @@
-
 {
   "sources": [
     {
-      "name": "UPSC",
-      "url": "https://upsc.gov.in/",
-      "category": "Central Government"
+      "name": "UPSC Recruitment Advertisements",
+      "category": "Central Government",
+      "url": "https://upsc.gov.in/advertisements/"
     },
     {
-      "name": "SSC",
-      "url": "https://ssc.gov.in/",
-      "category": "Central Government"
+      "name": "SSC Notice Board",
+      "category": "Central Government",
+      "url": "https://ssc.gov.in/home/notice-board"
     },
     {
       "name": "Rajasthan Public Service Commission",
-      "url": "https://rpsc.rajasthan.gov.in/",
-      "category": "Rajasthan Government"
+      "category": "Rajasthan Government",
+      "url": "https://rpsc.rajasthan.gov.in/"
     },
     {
       "name": "Rajasthan Staff Selection Board",
-      "url": "https://rssb.rajasthan.gov.in/",
-      "category": "Rajasthan Government"
+      "category": "Rajasthan Government",
+      "url": "https://rssb.rajasthan.gov.in/"
     },
     {
-      "name": "Railway Recruitment",
-      "url": "https://www.rrbcdg.gov.in/",
-      "category": "Railway"
+      "name": "Railway Recruitment Board Chandigarh",
+      "category": "Railway",
+      "url": "https://www.rrbcdg.gov.in/"
     },
     {
-      "name": "National Career Service",
-      "url": "https://www.ncs.gov.in/",
-      "category": "Government Jobs"
-    },
-    {
-      "name": "India Post",
-      "url": "https://indiapost.gov.in/",
-      "category": "Postal Department"
+      "name": "India Post Recruitments",
+      "category": "Postal Department",
+      "url": "https://www.indiapost.gov.in/vacancies/recruitments"
     }
   ]
 }
