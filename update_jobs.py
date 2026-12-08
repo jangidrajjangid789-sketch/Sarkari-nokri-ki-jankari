@@ -31,7 +31,7 @@ POSITIVE = re.compile(
 )
 
 NEGATIVE = re.compile(
-    r"recruitment rules|gazette|\bforms?\b|reports?|"
+    r"online gds recruitment|recruitment rules|gazette|\bforms?\b|reports?|"
     r"answer key|admit card|syllabus|tender|quotation|"
     r"press release|frequently asked questions|\bfaq\b|"
     r"result|cut.off|scrutiny|corrigendum|representation|"
