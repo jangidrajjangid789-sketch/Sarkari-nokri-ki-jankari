@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b70">
+<title>Sarkari Nokri | Rajasthan Exam Preparation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(135deg,#173b70,#2365a8);color:#fff;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:28px}header p{margin:8px 0 0}
+.wrap{max-width:900px;margin:18px auto;padding:0 14px}
+.hero,.card,.quiz{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #102a4312}
+.hero{border-left:5px solid #f0a52b}.hero h2{margin-top:0;color:#173b70}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:#eef4fc;border-radius:12px;padding:16px;text-align:center;color:#173b70;font-weight:bold}
+.tile span{display:block;font-size:25px;margin-bottom:8px}
+h2{color:#173b70;margin:0 0 12px}.muted{color:#5b6575;font-size:14px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#1762a8;color:white;font-size:15px;cursor:pointer}
+button.secondary{background:#e8eef7;color:#173b70}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f0f4fa;color:#172033;border:1px solid #dce4ef}
+.option:focus,.option:hover{border-color:#1762a8}
+#feedback{font-weight:bold;margin:12px 0}.hidden{display:none}
+footer{text-align:center;padding:24px;color:#687386}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Sarkari Nokri</h1>
+<p>राजस्थान प्रतियोगी परीक्षाओं की तैयारी</p>
+</header>
+<main class="wrap">
+<section class="hero">
+<h2>आपकी तैयारी, आपकी सफलता</h2>
+<p>राजस्थान GK, विषयवार अभ्यास, मॉक टेस्ट और करंट अफेयर्स — एक ही जगह।</p>
+<p class="muted">यह शुरुआती संस्करण है। प्रश्न और सामग्री चरणबद्ध तरीके से जोड़ी जाएगी।</p>
+</section>
+<section class="card">
+<h2>परीक्षा तैयारी</h2>
+<div class="grid">
+<div class="tile"><span>🏛️</span>राजस्थान GK</div>
+<div class="tile"><span>📖</span>इतिहास</div>
+<div class="tile"><span>🗺️</span>भूगोल</div>
+<div class="tile"><span>🎭</span>कला एवं संस्कृति</div>
+<div class="tile"><span>📰</span>करंट अफेयर्स</div>
+<div class="tile"><span>📝</span>सामान्य ज्ञान</div>
+</div>
+</section>
+<section class="card">
+<h2>टेस्ट</h2>
+<div class="grid">
+<div class="tile"><span>🆓</span>फ्री अभ्यास टेस्ट</div>
+<div class="tile"><span>⭐</span>प्रीमियम टेस्ट<br><small>जल्द उपलब्ध</small></div>
+</div>
+<p class="muted">प्रीमियम टेस्ट और भुगतान सुविधा अभी सक्रिय नहीं है।</p>
+</section>
+<section class="quiz">
+<h2>डेमो फ्री टेस्ट — राजस्थान सामान्य ज्ञान</h2>
+<p id="question">1. राजस्थान की राजधानी कौन-सी है?</p>
+<div id="options">
+<button class="option" onclick="answer(0)">A. जोधपुर</button>
+<button class="option" onclick="answer(1)">B. जयपुर</button>
+<button class="option" onclick="answer(2)">C. उदयपुर</button>
+<button class="option" onclick="answer(3)">D. अजमेर</button>
+</div>
+<p id="feedback" aria-live="polite"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">अगला प्रश्न</button>
+<p id="score" class="muted"></p>
+</section>
+</main>
+<footer>© 2026 Sarkari Nokri | राजस्थान परीक्षा तैयारी</footer>
+<script>
+const qs=[
+{q:"राजस्थान की राजधानी कौन-सी है?",o:["जोधपुर","जयपुर","उदयपुर","अजमेर"],a:1},
+{q:"क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?",o:["मध्य प्रदेश","महाराष्ट्र","राजस्थान","उत्तर प्रदेश"],a:2},
+{q:"राजस्थान दिवस सामान्यतः किस तारीख को मनाया जाता है?",o:["26 जनवरी","30 मार्च","15 अगस्त","1 नवंबर"],a:1}
+];
+let i=0,score=0,done=false;
+function render(){done=false;document.getElementById("question").textContent=(i+1)+". "+qs[i].q;document.getElementById("options").innerHTML=qs[i].o.map((x,n)=>'<button class="option" onclick="answer('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="प्रश्न "+(i+1)+" / "+qs.length}
+function answer(n){if(done)return;done=true;const ok=n===qs[i].a;if(ok)score++;document.getElementById("feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+qs[i].o[qs[i].a];document.querySelectorAll(".option").forEach(b=>b.disabled=true);document.getElementById("next").classList.remove("hidden");}
+function nextQuestion(){i++;if(i<qs.length){render()}else{document.getElementById("question").textContent="टेस्ट पूरा हुआ!";document.getElementById("options").innerHTML="";document.getElementById("feedback").textContent="आपका स्कोर: "+score+" / "+qs.length;document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="यह केवल डेमो टेस्ट है।"}}
+</script>
+</body>
+</html>
