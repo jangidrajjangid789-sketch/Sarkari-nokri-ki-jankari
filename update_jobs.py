@@ -18,23 +18,33 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,hi;q=0.8",
 }
 
+# A specific post/role or a clearly named recruitment notice is required.
 POSITIVE = re.compile(
-    r"recruitment|vacanc(?:y|ies)|advertisement|notification|"
-    r"apprentice|staff nurse|junior engineer|multi.tasking|"
-    r"gramin dak|selection post|combined graduate|combined higher|"
-    r"constable|stenographer|safai karamchari|jen\s*2026|"
-    r"state eligibility test|scientific officer|"
-    r"भर्ती|रिक्त पद",
+    r"\b(gds|gramin dak sevak|mts|multi.tasking staff|junior engineer|"
+    r"stenographer|constable|sub.inspector|staff nurse|"
+    r"assistant professor|teacher|librarian|apprentice|"
+    r"forest guard|patwari|gram sevak|village development officer|"
+    r"scientific officer|clerk|postal assistant|"
+    r"direct recruitment of|recruitment of [a-z])\b|"
+    r"भर्ती विज्ञप्ति|सीधी भर्ती|रिक्त पद",
     re.I
 )
 
 NEGATIVE = re.compile(
+    r"recruitment rules|gazette|\bforms?\b|reports?|"
     r"answer key|admit card|syllabus|tender|quotation|"
-    r"press release|frequently asked questions|\bfaq\b",
+    r"press release|frequently asked questions|\bfaq\b|"
+    r"result|cut.off|scrutiny|corrigendum|representation|"
+    r"question papers?|schedule for recruitment tests|"
+    r"home advertisements|\bnotice board\b",
     re.I
 )
 
-GENERIC = re.compile(r"^(view|view more|download|click here|read more|pdf|apply)$", re.I)
+GENERIC = re.compile(
+    r"^(view|view more|download|click here|read more|pdf|apply|"
+    r"vacancies|recruitment|advertisements?|notifications?|notice|notices)$",
+    re.I
+)
 
 def load_json(path, default):
     try:
@@ -47,6 +57,15 @@ def save_jobs(jobs):
     with open(JOBS_FILE, "w", encoding="utf-8") as f:
         json.dump(jobs, f, ensure_ascii=False, indent=2)
 
+def valid_notice(title, link):
+    text = (title or "").strip()
+    path = (urlparse(link).path or "").lower()
+    if not text or NEGATIVE.search(text):
+        return False
+    if any(x in path for x in ("/documents/", "/results", "/answer-key", "/syllabus", "/forms")):
+        return False
+    return bool(POSITIVE.search(text)) and not GENERIC.fullmatch(text)
+
 def official_domain(link, source_url):
     a = (urlparse(link).hostname or "").lower()
     b = (urlparse(source_url).hostname or "").lower()
@@ -58,14 +77,6 @@ def nearby_context(anchor):
             value = re.sub(r"\s+", " ", parent.get_text(" ", strip=True)).strip()
             if 15 <= len(value) <= 1200:
                 return value
-    parent = anchor.parent
-    for _ in range(3):
-        if parent is None:
-            break
-        value = re.sub(r"\s+", " ", parent.get_text(" ", strip=True)).strip()
-        if 15 <= len(value) <= 1200:
-            return value
-        parent = parent.parent
     return ""
 
 def scrape(source, session):
@@ -79,6 +90,7 @@ def scrape(source, session):
         print("SOURCE ERROR:", source["name"], str(error)[:220])
         return found
 
+    # Read linked RSS/Atom feeds when the official page provides them.
     feeds = []
     for tag in soup.find_all("link", href=True):
         kind = (tag.get("type") or "").lower()
@@ -98,7 +110,7 @@ def scrape(source, session):
                 if link_tag:
                     link = link_tag.get("href") or link_tag.get_text(strip=True)
                 link = urljoin(feed_url, link)
-                if title and link and POSITIVE.search(title) and not NEGATIVE.search(title):
+                if valid_notice(title, link):
                     found.append({
                         "title": title[:220],
                         "department": source.get("category", ""),
@@ -115,16 +127,8 @@ def scrape(source, session):
         if not official_domain(link, url) or link.rstrip("/") == url.rstrip("/"):
             continue
 
-        anchor_text = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
-        context = nearby_context(anchor)
-        combined = re.sub(r"\s+", " ", anchor_text + " " + context).strip()
-
-        if not POSITIVE.search(combined) or NEGATIVE.search(anchor_text):
-            continue
-
-        title = context if GENERIC.match(anchor_text) or len(anchor_text) < 5 else anchor_text
-        title = re.sub(r"\s+", " ", title).strip()
-        if len(title) < 5:
+        title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
+        if not valid_notice(title, link):
             continue
 
         found.append({
@@ -136,7 +140,6 @@ def scrape(source, session):
             "last_checked": datetime.now(timezone.utc).isoformat()
         })
 
-    # Remove duplicate links discovered in both feeds and page links.
     unique = {}
     for item in found:
         unique[item["official_url"]] = item
@@ -148,25 +151,25 @@ def main():
     if not isinstance(previous, list):
         previous = []
 
-    session = requests.Session()
-    session.headers.update(HEADERS)
-
-    by_url = {}
     now = datetime.now(timezone.utc)
-
+    # Drop old navigation/category links and keep only specific post notices.
+    by_url = {}
     for job in previous:
-        if isinstance(job, dict) and job.get("official_url"):
+        if isinstance(job, dict) and job.get("official_url") and valid_notice(
+            job.get("title", ""), job.get("official_url", "")
+        ):
             by_url[job["official_url"]] = job
 
+    session = requests.Session()
+    session.headers.update(HEADERS)
     discovered_count = 0
-    successful_pages = 0
+    responding_sources = 0
 
     for source in config.get("sources", []):
         results = scrape(source, session)
         if results:
-            successful_pages += 1
-        print(source["name"], ":", len(results), "notice links found")
-
+            responding_sources += 1
+        print(source["name"], ":", len(results), "specific notices found")
         for job in results:
             old = by_url.get(job["official_url"], {})
             job["first_seen"] = old.get("first_seen", now.isoformat())
@@ -185,15 +188,14 @@ def main():
                 checked = checked.replace(tzinfo=timezone.utc)
         except Exception:
             checked = now
-        if checked >= cutoff:
+        if checked >= cutoff and valid_notice(job.get("title", ""), job.get("official_url", "")):
             final_jobs.append(job)
 
     final_jobs.sort(key=lambda item: item.get("last_checked", ""), reverse=True)
     save_jobs(final_jobs[:250])
-
-    print("Sources responding with matching notices:", successful_pages)
-    print("Newly found notice links:", discovered_count)
-    print("Total saved notices:", min(len(final_jobs), 250))
+    print("Sources returning specific notices:", responding_sources)
+    print("New notice links found:", discovered_count)
+    print("Total specific notices saved:", min(len(final_jobs), 250))
 
 if __name__ == "__main__":
     main()
