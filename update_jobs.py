@@ -13,24 +13,28 @@ SOURCES_FILE = BASE / "sources.json"
 JOBS_FILE = BASE / "jobs.json"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; SarkariNokriInfoBot/1.0)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9,hi;q=0.8",
 }
 
 POSITIVE = re.compile(
-    r"recruitment|vacancy|vacancies|advertisement|"
-    r"notification|apprentice|staff nurse|"
-    r"junior engineer|multi.tasking|gramin dak|"
-    r"selection post|combined graduate|"
+    r"recruitment|vacanc(?:y|ies)|advertisement|notification|"
+    r"apprentice|staff nurse|junior engineer|multi.tasking|"
+    r"gramin dak|selection post|combined graduate|combined higher|"
+    r"constable|stenographer|safai karamchari|jen\s*2026|"
+    r"state eligibility test|scientific officer|"
     r"भर्ती|रिक्त पद",
     re.I
 )
 
 NEGATIVE = re.compile(
-    r"result|answer key|admit card|syllabus|"
-    r"tender|quotation|press release|"
-    r"frequently asked questions|\bfaq\b",
+    r"answer key|admit card|syllabus|tender|quotation|"
+    r"press release|frequently asked questions|\bfaq\b",
     re.I
 )
+
+GENERIC = re.compile(r"^(view|view more|download|click here|read more|pdf|apply)$", re.I)
 
 def load_json(path, default):
     try:
@@ -48,22 +52,37 @@ def official_domain(link, source_url):
     b = (urlparse(source_url).hostname or "").lower()
     return bool(a and b and (a == b or a.endswith("." + b)))
 
+def nearby_context(anchor):
+    for parent in anchor.parents:
+        if getattr(parent, "name", None) in ("article", "li", "tr"):
+            value = re.sub(r"\s+", " ", parent.get_text(" ", strip=True)).strip()
+            if 15 <= len(value) <= 1200:
+                return value
+    parent = anchor.parent
+    for _ in range(3):
+        if parent is None:
+            break
+        value = re.sub(r"\s+", " ", parent.get_text(" ", strip=True)).strip()
+        if 15 <= len(value) <= 1200:
+            return value
+        parent = parent.parent
+    return ""
+
 def scrape(source, session):
     url = source["url"]
     found = []
-
     try:
-        response = session.get(url, timeout=25)
+        response = session.get(url, timeout=30)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
     except Exception as error:
-        print("SOURCE ERROR:", source["name"], str(error)[:180])
+        print("SOURCE ERROR:", source["name"], str(error)[:220])
         return found
 
-    # Discover RSS or Atom feeds linked from the page.
     feeds = []
     for tag in soup.find_all("link", href=True):
-        if "rss" in tag.get("type", "").lower() or "atom" in tag.get("type", "").lower():
+        kind = (tag.get("type") or "").lower()
+        if "rss" in kind or "atom" in kind:
             feeds.append(urljoin(url, tag["href"]))
 
     for feed_url in feeds[:3]:
@@ -71,17 +90,14 @@ def scrape(source, session):
             feed_response = session.get(feed_url, timeout=20)
             feed_response.raise_for_status()
             feed = BeautifulSoup(feed_response.text, "xml")
-
             for item in feed.find_all(["item", "entry"]):
                 title_tag = item.find("title")
                 link_tag = item.find("link")
                 title = title_tag.get_text(" ", strip=True) if title_tag else ""
-
                 link = ""
                 if link_tag:
                     link = link_tag.get("href") or link_tag.get_text(strip=True)
                 link = urljoin(feed_url, link)
-
                 if title and link and POSITIVE.search(title) and not NEGATIVE.search(title):
                     found.append({
                         "title": title[:220],
@@ -92,18 +108,23 @@ def scrape(source, session):
                         "last_checked": datetime.now(timezone.utc).isoformat()
                     })
         except Exception as error:
-            print("FEED ERROR:", feed_url, str(error)[:120])
+            print("FEED ERROR:", feed_url, str(error)[:150])
 
-    # Search links on the official page.
     for anchor in soup.find_all("a", href=True):
-        title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
         link = urljoin(url, anchor["href"].strip())
+        if not official_domain(link, url) or link.rstrip("/") == url.rstrip("/"):
+            continue
 
-        if not title or len(title) < 5:
+        anchor_text = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
+        context = nearby_context(anchor)
+        combined = re.sub(r"\s+", " ", anchor_text + " " + context).strip()
+
+        if not POSITIVE.search(combined) or NEGATIVE.search(anchor_text):
             continue
-        if not official_domain(link, url):
-            continue
-        if not POSITIVE.search(title) or NEGATIVE.search(title):
+
+        title = context if GENERIC.match(anchor_text) or len(anchor_text) < 5 else anchor_text
+        title = re.sub(r"\s+", " ", title).strip()
+        if len(title) < 5:
             continue
 
         found.append({
@@ -115,12 +136,15 @@ def scrape(source, session):
             "last_checked": datetime.now(timezone.utc).isoformat()
         })
 
-    return found
+    # Remove duplicate links discovered in both feeds and page links.
+    unique = {}
+    for item in found:
+        unique[item["official_url"]] = item
+    return list(unique.values())
 
 def main():
     config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(JOBS_FILE, [])
-
     if not isinstance(previous, list):
         previous = []
 
@@ -135,22 +159,23 @@ def main():
             by_url[job["official_url"]] = job
 
     discovered_count = 0
+    successful_pages = 0
 
     for source in config.get("sources", []):
         results = scrape(source, session)
-        print(source["name"], ":", len(results), "notices found")
+        if results:
+            successful_pages += 1
+        print(source["name"], ":", len(results), "notice links found")
 
         for job in results:
             old = by_url.get(job["official_url"], {})
             job["first_seen"] = old.get("first_seen", now.isoformat())
             by_url[job["official_url"]] = job
             discovered_count += 1
-
         time.sleep(1)
 
     cutoff = now - timedelta(days=60)
     final_jobs = []
-
     for job in by_url.values():
         try:
             checked = datetime.fromisoformat(
@@ -160,17 +185,13 @@ def main():
                 checked = checked.replace(tzinfo=timezone.utc)
         except Exception:
             checked = now
-
         if checked >= cutoff:
             final_jobs.append(job)
 
-    final_jobs.sort(
-        key=lambda x: x.get("last_checked", ""),
-        reverse=True
-    )
-
+    final_jobs.sort(key=lambda item: item.get("last_checked", ""), reverse=True)
     save_jobs(final_jobs[:250])
 
+    print("Sources responding with matching notices:", successful_pages)
     print("Newly found notice links:", discovered_count)
     print("Total saved notices:", min(len(final_jobs), 250))
 
