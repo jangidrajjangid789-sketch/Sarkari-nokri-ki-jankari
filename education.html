@@ -66,12 +66,14 @@ footer{text-align:center;padding:24px;color:#687386}
 <a href="https://rsmssb.rajasthan.gov.in/Static/files/104A%20First%20Answer%20Key.pdf" target="_blank" rel="noopener">104(A) उत्तर-कुंजी PDF खोलें</a>
 </div>
 <div class="quiz" style="box-shadow:none;border:1px solid #dce4ef">
-<h2>पटवारी 2021 — 10 प्रश्नों का अभ्यास टेस्ट</h2>
+<h2>पटवारी — 10 प्रश्नों का अभ्यास टेस्ट</h2>
+<p><strong>⏱️ शेष समय: <span id="patwari-timer">10:00</span></strong></p>
 <p id="patwari-question">प्रश्न लोड हो रहा है...</p>
 <div id="patwari-options"></div>
 <p id="patwari-feedback" aria-live="polite"></p>
 <button id="patwari-next" class="hidden" onclick="nextPatwariQuestion()">अगला प्रश्न</button>
 <p id="patwari-score" class="muted">कुल प्रश्न: 10</p>
+<div id="patwari-review" class="hidden"></div>
 <button id="patwari-restart" class="secondary hidden" onclick="restartPatwariTest()">दोबारा टेस्ट दें</button>
 </div>
 <p class="muted">नोट: प्रश्नों को अभ्यास के लिए सरल हिंदी में प्रस्तुत किया गया है। उत्तर-कुंजी बोर्ड की प्रकाशित 104(A) कुंजी से मिलाई गई है।</p>
@@ -105,11 +107,14 @@ const patwariQs=[
 {q:"आजाद हिंद फौज का गठन मुख्य रूप से किसके विरुद्ध संघर्ष के लिए किया गया था?",o:["जर्मनी और जापान","रूस","दक्षिण अफ्रीका","भारत में ब्रिटिश शासन"],a:3},
 {q:"बांग्लादेश को स्वतंत्रता किस तारीख को मिली?",o:["14 दिसंबर 1971","15 दिसंबर 1971","16 दिसंबर 1971","17 दिसंबर 1971"],a:2}
 ];
-let pi=0,pscore=0,pdone=false;
-function renderPatwari(){pdone=false;document.getElementById("patwari-question").textContent=(pi+1)+". "+patwariQs[pi].q;document.getElementById("patwari-options").innerHTML=patwariQs[pi].o.map((x,n)=>'<button class="option" onclick="answerPatwari('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("patwari-feedback").textContent="";document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-restart").classList.add("hidden");document.getElementById("patwari-score").textContent="प्रश्न "+(pi+1)+" / "+patwariQs.length;}
-function answerPatwari(n){if(pdone)return;pdone=true;const ok=n===patwariQs[pi].a;if(ok)pscore++;document.getElementById("patwari-feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+patwariQs[pi].o[patwariQs[pi].a];document.querySelectorAll("#patwari-options .option").forEach(b=>b.disabled=true);document.getElementById("patwari-next").classList.remove("hidden");}
-function nextPatwariQuestion(){pi++;if(pi<patwariQs.length){renderPatwari();}else{document.getElementById("patwari-question").textContent="टेस्ट पूरा हुआ!";document.getElementById("patwari-options").innerHTML="";document.getElementById("patwari-feedback").textContent="आपका स्कोर: "+pscore+" / "+patwariQs.length;document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-score").textContent="पटवारी 2021 अभ्यास टेस्ट";document.getElementById("patwari-restart").classList.remove("hidden");}}
-function restartPatwariTest(){pi=0;pscore=0;renderPatwari();}
+let pi=0,pscore=0,pdone=false,patwariSeconds=600,patwariTimer=null,patwariWrong=[];
+function startPatwariTimer(){clearInterval(patwariTimer);patwariSeconds=600;updatePatwariTimer();patwariTimer=setInterval(()=>{if(patwariSeconds>0){patwariSeconds--;updatePatwariTimer();}if(patwariSeconds<=0){clearInterval(patwariTimer);finishPatwariTest(true);}},1000);}
+function updatePatwariTimer(){const m=String(Math.floor(patwariSeconds/60)).padStart(2,"0"),s=String(patwariSeconds%60).padStart(2,"0");document.getElementById("patwari-timer").textContent=m+":"+s;}
+function renderPatwari(){pdone=false;document.getElementById("patwari-question").textContent=(pi+1)+". "+patwariQs[pi].q;document.getElementById("patwari-options").innerHTML=patwariQs[pi].o.map((x,n)=>'<button class="option" onclick="answerPatwari('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("patwari-feedback").textContent="";document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-restart").classList.add("hidden");document.getElementById("patwari-review").classList.add("hidden");document.getElementById("patwari-score").textContent="प्रश्न "+(pi+1)+" / "+patwariQs.length;}
+function answerPatwari(n){if(pdone)return;pdone=true;const item=patwariQs[pi],ok=n===item.a;if(ok){pscore++;}else{patwariWrong.push({q:item.q,chosen:item.o[n],correct:item.o[item.a]});}document.getElementById("patwari-feedback").textContent=(ok?"सही जवाब! ":"गलत जवाब। सही उत्तर: "+item.o[item.a]+". ")+(item.exp||"");document.querySelectorAll("#patwari-options .option").forEach(b=>b.disabled=true);document.getElementById("patwari-next").classList.remove("hidden");}
+function nextPatwariQuestion(){if(pi<patwariQs.length-1){pi++;renderPatwari();}else{finishPatwariTest(false);}}
+function finishPatwariTest(timeUp){clearInterval(patwariTimer);document.getElementById("patwari-question").textContent=timeUp?"समय समाप्त!":"टेस्ट पूरा हुआ!";document.getElementById("patwari-options").innerHTML="";document.getElementById("patwari-feedback").textContent="आपका स्कोर: "+pscore+" / "+patwariQs.length+" ("+Math.round(pscore/patwariQs.length*100)+"%)";document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-score").textContent="गलत उत्तर: "+patwariWrong.length+" | सही उत्तर: "+pscore;const review=document.getElementById("patwari-review");review.classList.remove("hidden");review.innerHTML="<h3>गलत प्रश्नों की सूची</h3>"+(patwariWrong.length?patwariWrong.map((w,n)=>"<p><strong>"+(n+1)+". "+w.q+"</strong><br>आपका उत्तर: "+w.chosen+"<br>सही उत्तर: "+w.correct+"</p>").join(""):"<p>शानदार! आपके सभी उत्तर सही हैं।</p>");document.getElementById("patwari-restart").classList.remove("hidden");}
+function restartPatwariTest(){pi=0;pscore=0;pdone=false;patwariWrong=[];startPatwariTimer();renderPatwari();}
 
 const qs=[
 {q:"राजस्थान की राजधानी कौन-सी है?",o:["जोधपुर","जयपुर","उदयपुर","अजमेर"],a:1},
