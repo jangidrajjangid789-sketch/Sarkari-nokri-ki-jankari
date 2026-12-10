@@ -91,6 +91,8 @@ def scrape(source, session):
         return found
 
     # Read linked RSS/Atom feeds when the official page provides them.
+  
+    # Read linked RSS/Atom feeds when the official page provides them.
     feeds = []
     for tag in soup.find_all("link", href=True):
         kind = (tag.get("type") or "").lower()
@@ -102,14 +104,19 @@ def scrape(source, session):
             feed_response = session.get(feed_url, timeout=20)
             feed_response.raise_for_status()
             feed = BeautifulSoup(feed_response.text, "xml")
+
             for item in feed.find_all(["item", "entry"]):
                 title_tag = item.find("title")
                 link_tag = item.find("link")
+
                 title = title_tag.get_text(" ", strip=True) if title_tag else ""
                 link = ""
+
                 if link_tag:
                     link = link_tag.get("href") or link_tag.get_text(strip=True)
+
                 link = urljoin(feed_url, link)
+
                 if valid_notice(title, link):
                     found.append({
                         "title": title[:220],
@@ -119,15 +126,18 @@ def scrape(source, session):
                         "source_page": feed_url,
                         "last_checked": datetime.now(timezone.utc).isoformat()
                     })
+
         except Exception as error:
             print("FEED ERROR:", feed_url, str(error)[:150])
 
     for anchor in soup.find_all("a", href=True):
         link = urljoin(url, anchor["href"].strip())
+
         if not official_domain(link, url) or link.rstrip("/") == url.rstrip("/"):
             continue
 
         title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
+
         if not valid_notice(title, link):
             continue
 
@@ -143,9 +153,9 @@ def scrape(source, session):
     unique = {}
     for item in found:
         unique[item["official_url"]] = item
-    return list(unique.values())
 
-def main():
+    return list(unique.values())
+  in():
     config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(JOBS_FILE, [])
     if not isinstance(previous, list):
