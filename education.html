@@ -56,7 +56,7 @@ footer{text-align:center;padding:24px;color:#687386}
 </section>
 <section class="card" id="patwari-premium">
 <h2>⭐ Premium: RSSB पटवारी Previous Year Papers</h2>
-<p>पटवारी 2021 के आधिकारिक पेपर कोड 104(A) से चुने गए 10 अभ्यास प्रश्न। यह अभ्यास सेट मूल प्रश्न-पत्र का पूरा पेपर नहीं है। भुगतान/लॉगिन लॉक अभी सक्रिय नहीं है।</p>
+<p>सेट 1 में पटवारी 2021 पेपर कोड 104(A) से जुड़े अभ्यास प्रश्न हैं। सेट 2 अतिरिक्त सामान्य ज्ञान एवं भारतीय संविधान अभ्यास प्रश्न हैं; इन्हें आधिकारिक पिछले वर्ष के प्रश्न न समझें। भुगतान/लॉगिन लॉक अभी सक्रिय नहीं है।</p>
 <div class="tile" style="text-align:left;margin:10px 0">
 <strong>पटवारी 2021 — पेपर कोड 104(A)</strong><br>
 <a href="https://rsmssb.rajasthan.gov.in/Static/files/104A_MasterQuestionPaper_Patwar2021_23102021_Morning.pdf" target="_blank" rel="noopener">आधिकारिक प्रश्न-पत्र PDF खोलें</a>
@@ -66,7 +66,13 @@ footer{text-align:center;padding:24px;color:#687386}
 <a href="https://rsmssb.rajasthan.gov.in/Static/files/104A%20First%20Answer%20Key.pdf" target="_blank" rel="noopener">104(A) उत्तर-कुंजी PDF खोलें</a>
 </div>
 <div class="quiz" style="box-shadow:none;border:1px solid #dce4ef">
-<h2>पटवारी — 10 प्रश्नों का अभ्यास टेस्ट</h2>
+<h2>पटवारी अभ्यास टेस्ट</h2>
+<p>अपना अभ्यास सेट चुनें:</p>
+<div class="tiles" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<button type="button" class="secondary" onclick="choosePatwariSet(0)">सेट 1 — प्रश्न 1–10</button>
+<button type="button" class="secondary" onclick="choosePatwariSet(1)">सेट 2 — प्रश्न 11–20</button>
+</div>
+<p id="patwari-set-name"><strong>वर्तमान सेट: सेट 1</strong></p>
 <p><strong>⏱️ शेष समय: <span id="patwari-timer">10:00</span></strong></p>
 <p id="patwari-question">प्रश्न लोड हो रहा है...</p>
 <div id="patwari-options"></div>
@@ -76,7 +82,7 @@ footer{text-align:center;padding:24px;color:#687386}
 <div id="patwari-review" class="hidden"></div>
 <button id="patwari-restart" class="secondary hidden" onclick="restartPatwariTest()">दोबारा टेस्ट दें</button>
 </div>
-<p class="muted">नोट: प्रश्नों को अभ्यास के लिए सरल हिंदी में प्रस्तुत किया गया है। उत्तर-कुंजी बोर्ड की प्रकाशित 104(A) कुंजी से मिलाई गई है।</p>
+<p class="muted">नोट: दोनों सेट अभ्यास के लिए हैं। सेट 2 अतिरिक्त अभ्यास प्रश्न हैं, आधिकारिक पिछले वर्ष का प्रश्न-पत्र नहीं।</p>
 </section>
 <section class="quiz">
 <h2>डेमो फ्री टेस्ट — राजस्थान सामान्य ज्ञान</h2>
@@ -95,7 +101,7 @@ footer{text-align:center;padding:24px;color:#687386}
 <footer>© 2026 Sarkari Nokri | राजस्थान परीक्षा तैयारी</footer>
 <script>
 
-const patwariQs=[
+const patwariSet1=[
 {q:"एक स्वस्थ वयस्क पुरुष के रक्त में हीमोग्लोबिन की सामान्य मात्रा लगभग कितनी होती है?",o:["6–8 ग्राम/100 मिलीलीटर","13–18 ग्राम/100 मिलीलीटर","19–22 ग्राम/100 मिलीलीटर","22–28 ग्राम/100 मिलीलीटर"],a:1},
 {q:"एपिकल्चर, सिल्विकल्चर और विटिकल्चर का सही मिलान क्या है?",o:["मधुमक्खी पालन, वन-वर्धन, अंगूर की खेती","अंगूर की खेती, मधुमक्खी पालन, वन-वर्धन","वन-वर्धन, अंगूर की खेती, मधुमक्खी पालन","मधुमक्खी पालन, अंगूर की खेती, वन-वर्धन"],a:3},
 {q:"मधुमेह की जाँच में शर्करा की पहचान के लिए दिए गए विकल्पों में कौन-सा परीक्षण है?",o:["डेनिज परीक्षण","बेनेडिक्ट परीक्षण","बारफोर्ड परीक्षण","एलिसा परीक्षण"],a:1},
@@ -107,7 +113,22 @@ const patwariQs=[
 {q:"आजाद हिंद फौज का गठन मुख्य रूप से किसके विरुद्ध संघर्ष के लिए किया गया था?",o:["जर्मनी और जापान","रूस","दक्षिण अफ्रीका","भारत में ब्रिटिश शासन"],a:3},
 {q:"बांग्लादेश को स्वतंत्रता किस तारीख को मिली?",o:["14 दिसंबर 1971","15 दिसंबर 1971","16 दिसंबर 1971","17 दिसंबर 1971"],a:2}
 ];
+const patwariSet2=[
+{q:"भारतीय संविधान को संविधान सभा ने कब अंगीकृत किया?",o:["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],a:1},
+{q:"भारतीय संविधान पूर्ण रूप से कब लागू हुआ?",o:["26 जनवरी 1950","26 नवंबर 1949","15 अगस्त 1947","1 जनवरी 1950"],a:0},
+{q:"संविधान का अनुच्छेद 14 किससे संबंधित है?",o:["धर्म की स्वतंत्रता","समानता का अधिकार","शिक्षा का अधिकार","संवैधानिक उपचार"],a:1},
+{q:"संविधान का अनुच्छेद 21 किस अधिकार की रक्षा करता है?",o:["जीवन और व्यक्तिगत स्वतंत्रता","संपत्ति का अधिकार","मतदान का अधिकार","भाषा का अधिकार"],a:0},
+{q:"भारत में पंचायती राज व्यवस्था का औपचारिक शुभारंभ 1959 में कहाँ हुआ?",o:["जयपुर","नागौर","दिल्ली","भोपाल"],a:1},
+{q:"73वाँ संविधान संशोधन मुख्यतः किससे संबंधित है?",o:["नगरपालिकाएँ","पंचायती राज संस्थाएँ","उच्चतम न्यायालय","चुनाव आयोग"],a:1},
+{q:"सूचना का अधिकार अधिनियम (RTI) किस वर्ष लागू हुआ?",o:["2001","2003","2005","2009"],a:2},
+{q:"भारत में वस्तु एवं सेवा कर (GST) किस वर्ष लागू हुआ?",o:["2014","2015","2016","2017"],a:3},
+{q:"योजना आयोग के स्थान पर नीति आयोग की स्थापना किस वर्ष हुई?",o:["2012","2015","2017","2020"],a:1},
+{q:"राजस्थान के प्रथम मुख्यमंत्री कौन थे?",o:["मोहनलाल सुखाड़िया","हीरालाल शास्त्री","जयनारायण व्यास","टीकाराम पालीवाल"],a:1}
+];
+const patwariSets=[patwariSet1,patwariSet2];
+let patwariQs=patwariSet1;
 let pi=0,pscore=0,pdone=false,patwariSeconds=600,patwariTimer=null,patwariWrong=[];
+function choosePatwariSet(index){patwariQs=patwariSets[index];pi=0;pscore=0;pdone=false;patwariWrong=[];document.getElementById("patwari-set-name").innerHTML="<strong>वर्तमान सेट: सेट "+(index+1)+"</strong>";startPatwariTimer();renderPatwari();}
 function startPatwariTimer(){clearInterval(patwariTimer);patwariSeconds=600;updatePatwariTimer();patwariTimer=setInterval(()=>{if(patwariSeconds>0){patwariSeconds--;updatePatwariTimer();}if(patwariSeconds<=0){clearInterval(patwariTimer);finishPatwariTest(true);}},1000);}
 function updatePatwariTimer(){const m=String(Math.floor(patwariSeconds/60)).padStart(2,"0"),s=String(patwariSeconds%60).padStart(2,"0");document.getElementById("patwari-timer").textContent=m+":"+s;}
 function renderPatwari(){pdone=false;document.getElementById("patwari-question").textContent=(pi+1)+". "+patwariQs[pi].q;document.getElementById("patwari-options").innerHTML=patwariQs[pi].o.map((x,n)=>'<button class="option" onclick="answerPatwari('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("patwari-feedback").textContent="";document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-restart").classList.add("hidden");document.getElementById("patwari-review").classList.add("hidden");document.getElementById("patwari-score").textContent="प्रश्न "+(pi+1)+" / "+patwariQs.length;}
