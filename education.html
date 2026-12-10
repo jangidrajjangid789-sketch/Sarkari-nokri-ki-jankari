@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173b70">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Sarkari Nokri | Rajasthan Exam Preparation</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
@@ -126,6 +128,9 @@ renderPatwari();
 function render(){done=false;document.getElementById("question").textContent=(i+1)+". "+qs[i].q;document.getElementById("options").innerHTML=qs[i].o.map((x,n)=>'<button class="option" onclick="answer('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="प्रश्न "+(i+1)+" / "+qs.length}
 function answer(n){if(done)return;done=true;const ok=n===qs[i].a;if(ok)score++;document.getElementById("feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+qs[i].o[qs[i].a];document.querySelectorAll(".option").forEach(b=>b.disabled=true);document.getElementById("next").classList.remove("hidden");}
 function nextQuestion(){i++;if(i<qs.length){render()}else{document.getElementById("question").textContent="टेस्ट पूरा हुआ!";document.getElementById("options").innerHTML="";document.getElementById("feedback").textContent="आपका स्कोर: "+score+" / "+qs.length;document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="यह केवल डेमो टेस्ट है।"}}
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(err => console.log("App offline setup:", err))); }
 </script>
 </body>
 </html>
