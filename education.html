@@ -56,20 +56,25 @@ footer{text-align:center;padding:24px;color:#687386}
 </section>
 <section class="card" id="patwari-premium">
 <h2>⭐ Premium: RSSB पटवारी Previous Year Papers</h2>
-<p>पुराने प्रश्न-पत्र और उत्तर-कुंजी के लिए आधिकारिक बोर्ड के PDF लिंक। अभी यह प्रीमियम सेक्शन का प्रारंभिक रूप है; भुगतान/लॉगिन लॉक अभी सक्रिय नहीं है।</p>
+<p>पटवारी 2021 के आधिकारिक पेपर कोड 104(A) से चुने गए 10 अभ्यास प्रश्न। यह अभ्यास सेट मूल प्रश्न-पत्र का पूरा पेपर नहीं है। भुगतान/लॉगिन लॉक अभी सक्रिय नहीं है।</p>
 <div class="tile" style="text-align:left;margin:10px 0">
 <strong>पटवारी 2021 — पेपर कोड 104(A)</strong><br>
 <a href="https://rsmssb.rajasthan.gov.in/Static/files/104A_MasterQuestionPaper_Patwar2021_23102021_Morning.pdf" target="_blank" rel="noopener">आधिकारिक प्रश्न-पत्र PDF खोलें</a>
 </div>
 <div class="tile" style="text-align:left;margin:10px 0">
-<strong>पटवारी 2021 — पेपर कोड 104(D)</strong><br>
-<a href="https://rsmssb.rajasthan.gov.in/Static/files/104D_MasterQuestionPaper_Patwar2021_24102021_Evening.pdf" target="_blank" rel="noopener">आधिकारिक प्रश्न-पत्र PDF खोलें</a>
+<strong>आधिकारिक उत्तर-कुंजी</strong><br>
+<a href="https://rsmssb.rajasthan.gov.in/Static/files/104A%20First%20Answer%20Key.pdf" target="_blank" rel="noopener">104(A) उत्तर-कुंजी PDF खोलें</a>
 </div>
-<div class="tile" style="text-align:left;margin:10px 0">
-<strong>पटवारी 2025 — प्रश्न-पत्र</strong><br>
-<a href="https://rssb.rajasthan.gov.in/" target="_blank" rel="noopener">RSSB की आधिकारिक वेबसाइट खोलें</a> और Question Papers / Old Papers अनुभाग देखें।
+<div class="quiz" style="box-shadow:none;border:1px solid #dce4ef">
+<h2>पटवारी 2021 — 10 प्रश्नों का अभ्यास टेस्ट</h2>
+<p id="patwari-question">प्रश्न लोड हो रहा है...</p>
+<div id="patwari-options"></div>
+<p id="patwari-feedback" aria-live="polite"></p>
+<button id="patwari-next" class="hidden" onclick="nextPatwariQuestion()">अगला प्रश्न</button>
+<p id="patwari-score" class="muted">कुल प्रश्न: 10</p>
+<button id="patwari-restart" class="secondary hidden" onclick="restartPatwariTest()">दोबारा टेस्ट दें</button>
 </div>
-<p class="muted">नोट: 2021 के इन पेपरों में 150 प्रश्न और 3 घंटे का समय दिया गया है। उत्तरों के लिए संबंधित आधिकारिक उत्तर-कुंजी मिलान करें।</p>
+<p class="muted">नोट: प्रश्नों को अभ्यास के लिए सरल हिंदी में प्रस्तुत किया गया है। उत्तर-कुंजी बोर्ड की प्रकाशित 104(A) कुंजी से मिलाई गई है।</p>
 </section>
 <section class="quiz">
 <h2>डेमो फ्री टेस्ट — राजस्थान सामान्य ज्ञान</h2>
@@ -87,6 +92,25 @@ footer{text-align:center;padding:24px;color:#687386}
 </main>
 <footer>© 2026 Sarkari Nokri | राजस्थान परीक्षा तैयारी</footer>
 <script>
+
+const patwariQs=[
+{q:"एक स्वस्थ वयस्क पुरुष के रक्त में हीमोग्लोबिन की सामान्य मात्रा लगभग कितनी होती है?",o:["6–8 ग्राम/100 मिलीलीटर","13–18 ग्राम/100 मिलीलीटर","19–22 ग्राम/100 मिलीलीटर","22–28 ग्राम/100 मिलीलीटर"],a:1},
+{q:"एपिकल्चर, सिल्विकल्चर और विटिकल्चर का सही मिलान क्या है?",o:["मधुमक्खी पालन, वन-वर्धन, अंगूर की खेती","अंगूर की खेती, मधुमक्खी पालन, वन-वर्धन","वन-वर्धन, अंगूर की खेती, मधुमक्खी पालन","मधुमक्खी पालन, अंगूर की खेती, वन-वर्धन"],a:3},
+{q:"मधुमेह की जाँच में शर्करा की पहचान के लिए दिए गए विकल्पों में कौन-सा परीक्षण है?",o:["डेनिज परीक्षण","बेनेडिक्ट परीक्षण","बारफोर्ड परीक्षण","एलिसा परीक्षण"],a:1},
+{q:"फलों के पकने की प्रक्रिया को कौन-सा पादप हार्मोन तेज करता है?",o:["साइटोकाइनिन","ऑक्सिन","जिबरेलिन","एथिलीन"],a:3},
+{q:"'वैक्सीनेशन' शब्द की उत्पत्ति जिस लैटिन शब्द से मानी जाती है, उसका संबंध किससे है?",o:["कुत्ता","गाय","घोड़ा","दरियाई घोड़ा"],a:1},
+{q:"हड़प्पा सभ्यता के स्थलों का सही मिलान चुनिए: कालीबंगा, मोहनजोदड़ो, हड़प्पा, सुकोटड़ा।",o:["राजस्थान, सिंध, पंजाब, गुजरात","सिंध, पंजाब, गुजरात, राजस्थान","गुजरात, राजस्थान, पंजाब, सिंध","राजस्थान, गुजरात, सिंध, पंजाब"],a:0},
+{q:"नंद, मौर्य, कुषाण और गुप्त राजवंशों का सही कालक्रम कौन-सा है?",o:["मौर्य, नंद, गुप्त, कुषाण","नंद, मौर्य, कुषाण, गुप्त","कुषाण, गुप्त, नंद, मौर्य","गुप्त, कुषाण, मौर्य, नंद"],a:1},
+{q:"दिल्ली सल्तनत में इक्ता प्रथा को संस्थागत स्वरूप किस शासक ने दिया?",o:["इल्तुतमिश","कुतुबुद्दीन ऐबक","बलबन","अलाउद्दीन खिलजी"],a:0},
+{q:"आजाद हिंद फौज का गठन मुख्य रूप से किसके विरुद्ध संघर्ष के लिए किया गया था?",o:["जर्मनी और जापान","रूस","दक्षिण अफ्रीका","भारत में ब्रिटिश शासन"],a:3},
+{q:"बांग्लादेश को स्वतंत्रता किस तारीख को मिली?",o:["14 दिसंबर 1971","15 दिसंबर 1971","16 दिसंबर 1971","17 दिसंबर 1971"],a:2}
+];
+let pi=0,pscore=0,pdone=false;
+function renderPatwari(){pdone=false;document.getElementById("patwari-question").textContent=(pi+1)+". "+patwariQs[pi].q;document.getElementById("patwari-options").innerHTML=patwariQs[pi].o.map((x,n)=>'<button class="option" onclick="answerPatwari('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("patwari-feedback").textContent="";document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-restart").classList.add("hidden");document.getElementById("patwari-score").textContent="प्रश्न "+(pi+1)+" / "+patwariQs.length;}
+function answerPatwari(n){if(pdone)return;pdone=true;const ok=n===patwariQs[pi].a;if(ok)pscore++;document.getElementById("patwari-feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+patwariQs[pi].o[patwariQs[pi].a];document.querySelectorAll("#patwari-options .option").forEach(b=>b.disabled=true);document.getElementById("patwari-next").classList.remove("hidden");}
+function nextPatwariQuestion(){pi++;if(pi<patwariQs.length){renderPatwari();}else{document.getElementById("patwari-question").textContent="टेस्ट पूरा हुआ!";document.getElementById("patwari-options").innerHTML="";document.getElementById("patwari-feedback").textContent="आपका स्कोर: "+pscore+" / "+patwariQs.length;document.getElementById("patwari-next").classList.add("hidden");document.getElementById("patwari-score").textContent="पटवारी 2021 अभ्यास टेस्ट";document.getElementById("patwari-restart").classList.remove("hidden");}}
+function restartPatwariTest(){pi=0;pscore=0;renderPatwari();}
+
 const qs=[
 {q:"राजस्थान की राजधानी कौन-सी है?",o:["जोधपुर","जयपुर","उदयपुर","अजमेर"],a:1},
 {q:"क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?",o:["मध्य प्रदेश","महाराष्ट्र","राजस्थान","उत्तर प्रदेश"],a:2},
@@ -100,6 +124,7 @@ const qs=[
 {q:"लूणी नदी अंततः किस क्षेत्र में जाकर समाप्त होती है?",o:["बंगाल की खाड़ी","अरब सागर में सीधे","कच्छ का रण","चिल्का झील"],a:2}
 ];
 let i=0,score=0,done=false;
+renderPatwari();
 function render(){done=false;document.getElementById("question").textContent=(i+1)+". "+qs[i].q;document.getElementById("options").innerHTML=qs[i].o.map((x,n)=>'<button class="option" onclick="answer('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="प्रश्न "+(i+1)+" / "+qs.length}
 function answer(n){if(done)return;done=true;const ok=n===qs[i].a;if(ok)score++;document.getElementById("feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+qs[i].o[qs[i].a];document.querySelectorAll(".option").forEach(b=>b.disabled=true);document.getElementById("next").classList.remove("hidden");}
 function nextQuestion(){i++;if(i<qs.length){render()}else{document.getElementById("question").textContent="टेस्ट पूरा हुआ!";document.getElementById("options").innerHTML="";document.getElementById("feedback").textContent="आपका स्कोर: "+score+" / "+qs.length;document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="यह केवल डेमो टेस्ट है।"}}
