@@ -84,5 +84,4 @@ if(n===2){
  $('submit').onclick=()=>{if(confirm('क्या आप टेस्ट जमा करना चाहते हैं?'))finish()};
  const clock=setInterval(()=>{remaining--;let m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(remaining<=0)finish()},1000);
  draw();
-}
 </script></body></html>
