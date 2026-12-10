@@ -129,6 +129,7 @@ const qs=[
 {q:"लूणी नदी अंततः किस क्षेत्र में जाकर समाप्त होती है?",o:["बंगाल की खाड़ी","अरब सागर में सीधे","कच्छ का रण","चिल्का झील"],a:2}
 ];
 let i=0,score=0,done=false;
+startPatwariTimer();
 renderPatwari();
 function render(){done=false;document.getElementById("question").textContent=(i+1)+". "+qs[i].q;document.getElementById("options").innerHTML=qs[i].o.map((x,n)=>'<button class="option" onclick="answer('+n+')">'+String.fromCharCode(65+n)+'. '+x+'</button>').join("");document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");document.getElementById("score").textContent="प्रश्न "+(i+1)+" / "+qs.length}
 function answer(n){if(done)return;done=true;const ok=n===qs[i].a;if(ok)score++;document.getElementById("feedback").textContent=ok?"सही जवाब!":"सही उत्तर: "+qs[i].o[qs[i].a];document.querySelectorAll(".option").forEach(b=>b.disabled=true);document.getElementById("next").classList.remove("hidden");}
