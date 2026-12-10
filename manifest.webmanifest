@@ -1,0 +1,21 @@
+{
+  "id": "/Sarkari-nokri-ki-jankari/education.html",
+  "name": "Sarkari Nokri",
+  "short_name": "Sarkari Nokri",
+  "description": "राजस्थान प्रतियोगी परीक्षाओं की तैयारी, फ्री और प्रीमियम टेस्ट",
+  "lang": "hi",
+  "start_url": "/Sarkari-nokri-ki-jankari/education.html",
+  "scope": "/Sarkari-nokri-ki-jankari/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#173b70",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
