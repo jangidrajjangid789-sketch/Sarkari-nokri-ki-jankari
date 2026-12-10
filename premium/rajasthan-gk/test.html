@@ -1,5 +1,85 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premium Rajasthan GK Test | Sarkari Nokri</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}header{background:linear-gradient(135deg,#173b70,#2365a8);color:white;padding:22px;text-align:center}.wrap{max-width:760px;margin:18px auto;padding:0 14px}.card{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #102a4312}h2{color:#173b70}a{color:#1762a8}.notice{background:#fff5df;padding:14px;border-left:4px solid #e6a12b;border-radius:8px}button{border:0;border-radius:9px;padding:11px 16px;background:#1762a8;color:white;font-size:15px}</style></head>
-<body><header><h1>⭐ Premium Rajasthan GK</h1><p id="heading">टेस्ट</p></header><main class="wrap"><a href="./">← सभी टेस्ट पर वापस जाएँ</a><section class="card"><h2 id="title">टेस्ट</h2><p>इस टेस्ट में 50 प्रश्न होंगे।</p><div class="notice">इस टेस्ट के प्रश्न अभी जोड़े जा रहे हैं। प्रश्न तैयार होने के बाद यहाँ टाइमर, विकल्प, स्कोर और सही उत्तर दिखाई देंगे। अभी ₹49 का भुगतान न करें; भुगतान सुविधा सक्रिय नहीं है।</div></section></main>
-<script>const n=Math.min(10,Math.max(1,Number(new URLSearchParams(location.search).get('test'))||1));document.getElementById('heading').textContent='टेस्ट '+n;document.getElementById('title').textContent='राजस्थान GK — टेस्ट '+n;</script></body></html>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}header{background:linear-gradient(135deg,#173b70,#2365a8);color:white;padding:20px 14px;text-align:center}.wrap{max-width:780px;margin:16px auto;padding:0 12px}.card{background:#fff;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #102a4312}h2{color:#173b70;margin-top:5px}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#526176;font-size:14px}.option{display:block;padding:13px;margin:9px 0;border:1px solid #d7e0ed;border-radius:10px;cursor:pointer;background:#fff}.option input{margin-right:9px}.option:has(input:checked){background:#edf5ff;border-color:#2873b9}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:9px;padding:12px 16px;background:#1762a8;color:white;font-size:15px;cursor:pointer}.secondary{background:#64748b}.notice{background:#fff5df;padding:12px;border-left:4px solid #e6a12b;border-radius:8px;font-size:14px}.hidden{display:none}.review{border-top:1px solid #e5eaf1;padding:12px 0}.correct{color:#147a43}.wrong{color:#b42318}
+</style></head><body>
+<header><h1>⭐ Premium Rajasthan GK</h1><p id="heading">टेस्ट</p></header>
+<main class="wrap"><a href="./">← सभी टेस्ट पर वापस जाएँ</a>
+<section class="card" id="quiz">
+<div class="meta"><span id="progress">प्रश्न 1 / 50</span><strong id="timer">30:00</strong></div>
+<h2 id="question"></h2><div id="options"></div>
+<div class="actions"><button class="secondary" id="prev">पिछला</button><button id="next">अगला प्रश्न</button><button id="submit">टेस्ट जमा करें</button></div>
+<p class="notice">यह अभ्यास सेट PYQ-पैटर्न पर तैयार किया गया है। इसे किसी परीक्षा का शब्दशः आधिकारिक प्रश्नपत्र न समझें।</p>
+</section>
+<section class="card hidden" id="result"><h2>आपका परिणाम</h2><h2 id="score"></h2><p id="summary"></p><div id="review"></div><button onclick="location.reload()">दोबारा टेस्ट दें</button></section>
+</main>
+<script>
+const n=Math.min(10,Math.max(1,Number(new URLSearchParams(location.search).get('test'))||1));
+document.getElementById('heading').textContent='टेस्ट '+n;
+const bank=[
+["राजस्थान की राजधानी कौन-सी है?",["जोधपुर","जयपुर","उदयपुर","अजमेर"],1],
+["क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा जिला कौन-सा है?",["बाड़मेर","बीकानेर","जैसलमेर","जोधपुर"],2],
+["राजस्थान का राज्य वृक्ष कौन-सा है?",["नीम","खेजड़ी","पीपल","रोहिड़ा"],1],
+["राजस्थान का राज्य पक्षी कौन-सा है?",["मोर","गोडावण","कबूतर","सारस"],1],
+["राजस्थान का राज्य पुष्प कौन-सा है?",["कमल","गुलाब","रोहिड़ा","चमेली"],2],
+["राजस्थान का राज्य वन्य पशु (वन्य) कौन-सा है?",["बाघ","चिंकारा","ऊँट","नीलगाय"],1],
+["थार मरुस्थल का अधिकांश भाग किस राज्य में है?",["गुजरात","राजस्थान","पंजाब","हरियाणा"],1],
+["अरावली पर्वतमाला की सबसे ऊँची चोटी कौन-सी है?",["सेर","गुरु शिखर","अचलगढ़","रघुनाथगढ़"],1],
+["गुरु शिखर किस जिले में स्थित है?",["उदयपुर","सिरोही","पाली","अजमेर"],1],
+["राजस्थान की सबसे बड़ी खारे पानी की झील कौन-सी है?",["पिछोला","सांभर","फतेहसागर","जयसमंद"],1],
+["लूनी नदी अंततः कहाँ जाकर समाप्त होती है?",["अरब सागर","बंगाल की खाड़ी","कच्छ का रण","चंबल"],2],
+["राजस्थान की प्रमुख बारहमासी नदी कौन-सी है?",["बनास","चंबल","लूनी","कांतली"],1],
+["केवलादेव राष्ट्रीय उद्यान कहाँ स्थित है?",["अलवर","भरतपुर","कोटा","जैसलमेर"],1],
+["रणथंभौर राष्ट्रीय उद्यान किस जिले में है?",["सवाई माधोपुर","करौली","बूंदी","टोंक"],0],
+["सरिस्का बाघ अभयारण्य किस जिले में है?",["अलवर","जयपुर","झुंझुनूं","सीकर"],0],
+["कालीबंगा सभ्यता स्थल किस जिले में स्थित है?",["हनुमानगढ़","बीकानेर","श्रीगंगानगर","चूरू"],0],
+["आहड़ सभ्यता का संबंध किस क्षेत्र से है?",["उदयपुर","जोधपुर","कोटा","अलवर"],0],
+["गणेश्वर सभ्यता किस नदी के किनारे विकसित हुई?",["बनास","कांतली","चंबल","लूनी"],1],
+["विजय स्तंभ का निर्माण किसने करवाया?",["महाराणा प्रताप","राणा कुम्भा","राणा सांगा","उदयसिंह"],1],
+["कुम्भलगढ़ दुर्ग का निर्माण किस शासक ने करवाया?",["राणा कुम्भा","महाराणा प्रताप","राणा सांगा","मान सिंह"],0],
+["हल्दीघाटी का युद्ध किस वर्ष हुआ?",["1527","1568","1576","1582"],2],
+["हल्दीघाटी का युद्ध किनके बीच हुआ?",["राणा सांगा और बाबर","महाराणा प्रताप और मुगल सेना","राणा कुम्भा और मालवा","दुर्गादास और औरंगजेब"],1],
+["चित्तौड़गढ़ का विजय स्तंभ किस दुर्ग में स्थित है?",["मेहरानगढ़","चित्तौड़गढ़","आमेर","जूनागढ़"],1],
+["पन्ना धाय ने किसकी रक्षा की थी?",["महाराणा प्रताप","उदयसिंह","अमर सिंह","राणा सांगा"],1],
+["मीराबाई का जन्मस्थान सामान्यतः किसे माना जाता है?",["कुड़की","मंडोर","ओसियां","आभानेरी"],0],
+["दुर्गादास राठौड़ किस रियासत से संबंधित थे?",["मेवाड़","मारवाड़","आमेर","बीकानेर"],1],
+["तराइन के युद्धों में पृथ्वीराज चौहान का संबंध किस क्षेत्र से था?",["अजमेर-दिल्ली","मेवाड़","बीकानेर","जैसलमेर"],0],
+["आमेर का किला किस शहर के निकट है?",["जयपुर","जोधपुर","अजमेर","कोटा"],0],
+["जंतर-मंतर, जयपुर का निर्माण किसने करवाया?",["सवाई जयसिंह द्वितीय","मानसिंह प्रथम","मिर्जा राजा जयसिंह","ईश्वरसिंह"],0],
+["हवा महल का निर्माण किसने करवाया?",["सवाई प्रताप सिंह","सवाई जयसिंह","माधोसिंह","मानसिंह"],0],
+["राजस्थान का प्रसिद्ध घूमर नृत्य मुख्यतः किससे जुड़ा है?",["महिलाओं का पारंपरिक नृत्य","युद्ध नृत्य","कठपुतली कला","कृषि नृत्य"],0],
+["कालबेलिया नृत्य किस समुदाय से संबंधित है?",["भील","कालबेलिया","गरासिया","मीणा"],1],
+["तेरहताली नृत्य किस समुदाय से संबंधित है?",["कामड़","भील","सहरिया","गुर्जर"],0],
+["गवरी लोकनाट्य मुख्यतः किस जनजाति से जुड़ा है?",["मीणा","भील","गरासिया","सहरिया"],1],
+["कठपुतली कला के लिए राजस्थान का कौन-सा क्षेत्र प्रसिद्ध है?",["राजस्थान के अनेक क्षेत्र, विशेषकर मारवाड़","केवल हाड़ौती","केवल मेवात","केवल वागड़"],0],
+["पुष्कर मेला किस जिले में आयोजित होता है?",["अजमेर","नागौर","पाली","टोंक"],0],
+["बेणेश्वर मेला किस जिले में लगता है?",["डूंगरपुर","बांसवाड़ा","प्रतापगढ़","उदयपुर"],0],
+["रामदेवरा मेला किस लोकदेवता से संबंधित है?",["गोगाजी","तेजाजी","बाबा रामदेव","पाबूजी"],2],
+["गोगामेड़ी किस लोकदेवता का प्रमुख स्थल है?",["गोगाजी","पाबूजी","देवनारायणजी","मल्लinathजी"],0],
+["तेजाजी का प्रमुख मेला परबतसर में किस जिले में लगता है?",["नागौर","अजमेर","सीकर","पाली"],0],
+["राजस्थान का प्रसिद्ध लोकवाद्य 'रावणहत्था' किस प्रकार का वाद्य है?",["तंतु वाद्य","ताल वाद्य","सुषिर वाद्य","घन वाद्य"],0],
+["मांड किस राज्य की प्रसिद्ध लोकगायन शैली है?",["गुजरात","राजस्थान","मध्य प्रदेश","हरियाणा"],1],
+["फड़ चित्रकला का प्रमुख केंद्र कौन-सा है?",["शाहपुरा","नाथद्वारा","किशनगढ़","बीकानेर"],0],
+["किशनगढ़ शैली की प्रसिद्ध चित्रकृति कौन-सी है?",["बणी-ठणी","ढोला-मारू","पाबूजी की फड़","पिछवाई"],0],
+["ब्लू पॉटरी किस शहर की प्रसिद्ध कला है?",["जयपुर","उदयपुर","जोधपुर","बीकानेर"],0],
+["राजस्थान का राज्य खेल (परंपरागत रूप से घोषित) कौन-सा रहा है?",["हॉकी","बास्केटबॉल","कबड्डी","वॉलीबॉल"],1],
+["राजस्थान दिवस कब मनाया जाता है?",["26 जनवरी","30 मार्च","15 अगस्त","1 नवंबर"],1],
+["राजस्थान का एकीकरण किस वर्ष पूर्ण हुआ?",["1948","1949","1950","1956"],3],
+["राजस्थान उच्च न्यायालय की मुख्य पीठ कहाँ स्थित है?",["जयपुर","जोधपुर","अजमेर","उदयपुर"],1],
+["राजस्थान विधानसभा कहाँ स्थित है?",["जोधपुर","जयपुर","अजमेर","कोटा"],1]
+];
+if(n!==1){
+ document.getElementById('quiz').innerHTML='<h2>टेस्ट '+n+' जल्द उपलब्ध होगा</h2><p>इस टेस्ट के 50 प्रश्न तैयार किए जा रहे हैं। अभी टेस्ट 1 में 50 अभ्यास प्रश्न उपलब्ध हैं।</p><a href="./">सभी टेस्ट पर वापस जाएँ</a>';
+}else{
+ let current=0,answers=Array(50).fill(null),remaining=1800,done=false;
+ const $=id=>document.getElementById(id);
+ function draw(){const q=bank[current];$('progress').textContent='प्रश्न '+(current+1)+' / 50';$('question').textContent=(current+1)+'. '+q[0];$('options').innerHTML=q[1].map((v,i)=>'<label class="option"><input type="radio" name="answer" value="'+i+'" '+(answers[current]===i?'checked':'')+'>'+String.fromCharCode(65+i)+'. '+v+'</label>').join('');$('prev').disabled=current===0;$('next').textContent=current===49?'अंतिम प्रश्न':'अगला प्रश्न';}
+ $('options').addEventListener('change',e=>{if(e.target.name==='answer')answers[current]=Number(e.target.value)});
+ $('prev').onclick=()=>{if(current>0){current--;draw()}};
+ $('next').onclick=()=>{if(current<49){current++;draw()}};
+ function finish(){if(done)return;done=true;clearInterval(clock);let score=0;bank.forEach((q,i)=>{if(answers[i]===q[2])score++});$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=score+' / 50 अंक';$('summary').textContent='सही उत्तर: '+score+' · गलत/छोड़े गए: '+(50-score);$('review').innerHTML=bank.map((q,i)=>'<div class="review"><b>'+(i+1)+'. '+q[0]+'</b><p class="'+(answers[i]===q[2]?'correct':'wrong')+'">आपका उत्तर: '+(answers[i]===null?'नहीं दिया':q[1][answers[i]])+'</p><p class="correct">सही उत्तर: '+q[1][q[2]]+'</p></div>').join('');}
+ $('submit').onclick=()=>{if(confirm('क्या आप टेस्ट जमा करना चाहते हैं?'))finish()};
+ const clock=setInterval(()=>{remaining--;let m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(remaining<=0)finish()},1000);
+ draw();
+}
+</script></body></html>
