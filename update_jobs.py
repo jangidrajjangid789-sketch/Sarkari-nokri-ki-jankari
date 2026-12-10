@@ -89,8 +89,6 @@ def scrape(source, session):
     except Exception as error:
         print("SOURCE ERROR:", source["name"], str(error)[:220])
         return found
-
-    # Read linked RSS/Atom feeds when the official page provides them.
   
     # Read linked RSS/Atom feeds when the official page provides them.
     feeds = []
@@ -155,8 +153,9 @@ def scrape(source, session):
         unique[item["official_url"]] = item
 
     return list(unique.values())
-  in():
-    config = load_json(SOURCES_FILE, {"sources": []})
+  def main():
+    
+        config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(JOBS_FILE, [])
     if not isinstance(previous, list):
         previous = []
