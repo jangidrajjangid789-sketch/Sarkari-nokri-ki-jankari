@@ -93,6 +93,7 @@ footer{
 <nav>
 <a href="./">Home</a>
 <a href="latest-jobs.html">Latest Jobs</a>
+<a href="admin.html">Admin Login</a>
 <a href="result.html">Results</a>
 <a href="admit-card.html">Admit Card</a>
 </nav>
@@ -226,5 +227,28 @@ async function loadJobs(){
 loadJobs();
 </script>
 
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getFirestore,collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+if(firebaseConfig.apiKey!=="PASTE_API_KEY_HERE"){
+ try{
+  const db=getFirestore(initializeApp(firebaseConfig));
+  const snap=await getDocs(query(collection(db,"jobs"),orderBy("updatedAt","desc")));
+  const jobs=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(jobs.length){
+   const container=document.getElementById("jobs-container");container.innerHTML="";
+   jobs.forEach(job=>{
+    const card=document.createElement("article");card.className="job";
+    const h=document.createElement("h3");h.textContent=job.title||"सरकारी भर्ती";card.appendChild(h);
+    [["विभाग",job.department],["राज्य",job.state],["पद का नाम",job.post_name],["कुल पद",job.total_posts],["योग्यता",job.qualification],["आयु सीमा",job.age_limit],["वेतन",job.salary],["आवेदन शुरू",job.start_date],["अंतिम तिथि",job.last_date],["आवेदन शुल्क",job.fee]].forEach(([label,value])=>{if(value){const p=document.createElement("p");const b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(value));card.appendChild(p)}});
+    [[job.official_url,"Official Website / Apply Online"],[job.notification_url,"Download Notification PDF"]].forEach(([url,label])=>{if(url){try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return;const a=document.createElement("a");a.href=u.href;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";card.appendChild(a)}catch(e){}}});
+    container.appendChild(card);
+   });
+  }
+ }catch(e){console.warn("Firestore jobs unavailable; showing jobs.json data.",e)}
+}
+</script>
 </body>
 </html>
