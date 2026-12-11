@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login | Sarkari Naukri</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#17263d;font-family:Arial,sans-serif}header{background:#123b70;color:white;text-align:center;padding:22px}main{max-width:760px;margin:22px auto;padding:0 14px}.panel{background:white;padding:20px;border-radius:14px;box-shadow:0 4px 18px #123b7012;margin-bottom:16px}h2{color:#123b70;margin-top:0}input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #ccd6e3;border-radius:8px;font-size:15px}textarea{min-height:75px}label{font-weight:600;font-size:13px}.btn{background:#123b70;color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;margin:4px 4px 4px 0;cursor:pointer}.danger{background:#a52b2b}.hint{font-size:13px;line-height:1.6;color:#5e6e82}.status{padding:12px;background:#edf4ff;border-radius:8px;margin:10px 0;white-space:pre-wrap}.job{border:1px solid #dce5ef;padding:13px;border-radius:9px;margin:10px 0}.hidden{display:none}a{color:#1767a5}footer{text-align:center;color:#6c7b90;padding:18px}</style></head><body>
+<header><h1>Sarkari Naukri Admin Panel</h1><p>केवल अधिकृत एडमिन के लिए</p></header><main>
+<div class="panel"><h2>Admin Login</h2><p class="hint">पहले Firebase Console में Admin का Email/Password user बनाएं। यहाँ उसी खाते से login करें।</p><label>Email</label><input id="email" type="email" placeholder="Admin email"><label>Password</label><input id="password" type="password" placeholder="Password"><button class="btn" id="login">Login</button><button class="btn danger hidden" id="logout">Logout</button><div class="status" id="status">Firebase सेटअप पूरा होने के बाद login करें।</div></div>
+<div id="dashboard" class="hidden">
+<div class="panel"><h2>नई भर्ती जोड़ें / अपडेट करें</h2>
+<label>भर्ती का नाम *</label><input id="title" placeholder="जैसे Rajasthan Police Constable Recruitment">
+<label>विभाग *</label><input id="department" placeholder="जैसे Rajasthan Police">
+<label>राज्य</label><select id="state"><option value="Central">Central / All India</option></select>
+<label>पद का नाम</label><input id="post_name">
+<label>कुल पद</label><input id="total_posts">
+<label>योग्यता</label><input id="qualification">
+<label>आयु सीमा</label><input id="age_limit">
+<label>वेतन</label><input id="salary">
+<label>आवेदन शुरू होने की तारीख</label><input id="start_date" placeholder="DD-MM-YYYY">
+<label>अंतिम तारीख</label><input id="last_date" placeholder="DD-MM-YYYY">
+<label>आवेदन शुल्क</label><input id="fee">
+<label>Official Apply URL *</label><input id="official_url" type="url" placeholder="https://...">
+<label>Notification PDF URL</label><input id="notification_url" type="url" placeholder="https://...">
+<label>स्रोत / भर्ती बोर्ड</label><input id="source" placeholder="Official recruitment board">
+<button class="btn" id="save">भर्ती Publish करें</button><button class="btn" id="clear">फॉर्म साफ करें</button>
+<p class="hint">सभी URL आधिकारिक विभाग की वेबसाइट के होने चाहिए। गलत/असत्यापित जानकारी publish न करें।</p></div>
+<div class="panel"><h2>जुड़ी हुई भर्तियाँ</h2><div id="list">लोड हो रहा है...</div></div>
+</div>
+<div class="panel"><h2>एक बार का सेटअप</h2><ol class="hint"><li>Firebase Console में नया project बनाएं और Web App जोड़ें।</li><li>Authentication → Sign-in method में Email/Password चालू करें और Authentication → Users में अपना admin account बनाएं।</li><li>Firestore Database बनाएं।</li><li>firebase-config.js में Firebase Web App config भरें।</li><li>Firestore Rules में नीचे दिए गए rules लगाएं और ADMIN_UID को अपने admin user UID से बदलें।</li><li>GitHub Pages में admin.html खोलकर login करें।</li></ol><p class="hint"><a href="FIREBASE_SETUP.md">पूरी सेटअप गाइड</a></p></div>
+</main><footer><a href="./">मुख्य वेबसाइट</a></footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const $=id=>document.getElementById(id),status=$("status");
+const states=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+states.forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;$("state").append(o)});
+let app,auth,db,editing=null;
+const configured=firebaseConfig.apiKey!=="PASTE_API_KEY_HERE"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID";
+if(!configured){status.textContent="पहले firebase-config.js में अपनी Firebase Web App की जानकारी भरें।";}
+else {app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{$("dashboard").classList.toggle("hidden",!user);$("logout").classList.toggle("hidden",!user);if(user){status.textContent="Login: "+user.email+" | UID: "+user.uid;loadList()}else{status.textContent="Login नहीं है।"}})}
+$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){status.textContent="Login error: "+e.message}};
+$("logout").onclick=()=>signOut(auth);
+function formData(){const keys=["title","department","state","post_name","total_posts","qualification","age_limit","salary","start_date","last_date","fee","official_url","notification_url","source"];let x={};keys.forEach(k=>x[k]=$(k).value.trim());if(!x.title||!x.department||!x.official_url)throw Error("भर्ती का नाम, विभाग और Official Apply URL जरूरी हैं।");for(const k of ["official_url","notification_url"]){if(x[k]&&!/^https?:\/\//i.test(x[k]))throw Error(k+" में सही http/https URL डालें।")}x.updatedAt=serverTimestamp();return x}
+$("save").onclick=async()=>{try{if(!auth.currentUser)throw Error("पहले login करें");const x=formData();if(editing){await updateDoc(doc(db,"jobs",editing),x);status.textContent="भर्ती अपडेट हो गई।"}else{await addDoc(collection(db,"jobs"),{...x,createdAt:serverTimestamp()});status.textContent="नई भर्ती publish हो गई।"}clearForm();await loadList()}catch(e){status.textContent="त्रुटि: "+e.message}};
+function clearForm(){editing=null;["title","department","post_name","total_posts","qualification","age_limit","salary","start_date","last_date","fee","official_url","notification_url","source"].forEach(k=>$(k).value="");$("state").value="Central";$("save").textContent="भर्ती Publish करें"}
+$("clear").onclick=clearForm;
+async function loadList(){try{const snap=await getDocs(query(collection(db,"jobs"),orderBy("updatedAt","desc")));const box=$("list");box.innerHTML="";if(snap.empty){box.textContent="अभी कोई भर्ती नहीं जोड़ी गई।";return}snap.forEach(d=>{const j=d.data(),el=document.createElement("div");el.className="job";const h=document.createElement("b");h.textContent=j.title||"भर्ती";const p=document.createElement("p");p.textContent=(j.state||"")+" • "+(j.department||"");const edit=document.createElement("button");edit.className="btn";edit.textContent="Edit";edit.onclick=()=>{editing=d.id;["title","department","state","post_name","total_posts","qualification","age_limit","salary","start_date","last_date","fee","official_url","notification_url","source"].forEach(k=>$(k).value=j[k]||"");$("save").textContent="Update करें";window.scrollTo({top:0,behavior:"smooth"})};const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("क्या इस भर्ती को हटाना है?")){await deleteDoc(doc(db,"jobs",d.id));loadList()}};el.append(h,p,edit,del);box.append(el)})}catch(e){$("list").textContent="डेटा लोड नहीं हुआ: "+e.message}}
+</script></body></html>
