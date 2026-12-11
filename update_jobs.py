@@ -153,9 +153,8 @@ def scrape(source, session):
         unique[item["official_url"]] = item
 
     return list(unique.values())
-  def main():
-    
-        config = load_json(SOURCES_FILE, {"sources": []})
+def main():
+    config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(JOBS_FILE, [])
     if not isinstance(previous, list):
         previous = []
