@@ -33,7 +33,7 @@ footer{background:#092747;color:#dce9ff;text-align:center;padding:24px 12px;marg
 <div class="top">भारत की सरकारी नौकरियों की जानकारी — एक ही जगह</div>
 <header><h1 class="brand">Sarkari Naukri Ki Jankari</h1><p class="sub">All India Government Jobs • Admit Card • Results</p></header>
 <nav>
-<a href="./">होम</a><a href="latest-jobs.html">Latest Jobs</a><a href="#states">राज्यवार भर्ती</a><a href="admit-card.html">Admit Card</a><a href="result.html">Results</a><a href="#official">Official Websites</a>
+<a href="./">होम</a><a href="latest-jobs.html">Latest Jobs</a><a href="admin.html">Admin Login</a><a href="#states">राज्यवार भर्ती</a><a href="admit-card.html">Admit Card</a><a href="result.html">Results</a><a href="#official">Official Websites</a>
 </nav>
 <main>
 <section class="hero">
@@ -74,5 +74,19 @@ let allJobs=[];
 function searchJobs(){const q=document.getElementById("q").value.trim().toLowerCase(),s=stateSelect.value;const filtered=allJobs.filter(j=>(!s||((j.state||j.department||"").toLowerCase().includes(s.toLowerCase())))&&(!q||JSON.stringify(j).toLowerCase().includes(q)));renderJobs(filtered)}
 function renderJobs(items){const box=document.getElementById("jobs");box.innerHTML="";if(!items.length){box.innerHTML='<div class="empty">इस चयन के लिए अभी कोई सत्यापित भर्ती उपलब्ध नहीं है। नई जानकारी के लिए आधिकारिक वेबसाइट देखें।</div>';return}items.slice(0,8).forEach(j=>{const card=document.createElement("article");card.className="job";const h=document.createElement("h3");h.textContent=j.title||"सरकारी भर्ती";card.appendChild(h);[["विभाग",j.department],["राज्य",j.state],["योग्यता",j.qualification],["अंतिम तिथि",j.last_date],["कुल पद",j.total_posts]].forEach(([k,v])=>{if(v){const p=document.createElement("p");p.textContent=k+": "+v;card.appendChild(p)}});if(j.official_url){const a=document.createElement("a");a.href=j.official_url;a.target="_blank";a.rel="noopener";a.textContent="आधिकारिक जानकारी";card.appendChild(a)}box.appendChild(card)})}
 fetch("./jobs.json?v="+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{allJobs=Array.isArray(data)?data:[];renderJobs(allJobs)}).catch(()=>{document.getElementById("jobs").innerHTML='<div class="empty">भर्ती डेटा अभी लोड नहीं हो सका। कृपया बाद में पुनः प्रयास करें।</div>'});
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getFirestore,collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+if(firebaseConfig.apiKey!=="PASTE_API_KEY_HERE"){
+ try{
+  const db=getFirestore(initializeApp(firebaseConfig));
+  const snap=await getDocs(query(collection(db,"jobs"),orderBy("updatedAt","desc")));
+  const live=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(live.length){allJobs=live;renderJobs(allJobs)}
+ }catch(e){console.warn("Firestore jobs unavailable; showing published JSON data.",e)}
+}
 </script>
 </body></html>
