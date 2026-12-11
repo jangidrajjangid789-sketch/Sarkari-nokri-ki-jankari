@@ -74,10 +74,13 @@ def official_domain(link, source_url):
     return bool(a and b and (a == b or a.endswith("." + b)))
 
 def nearby_context(anchor):
+    # Recruitment portals often place the title, date and Apply/View button
+    # in one card or table row, while the link text itself is generic.
     for parent in anchor.parents:
-        if getattr(parent, "name", None) in ("article", "li", "tr"):
+        tag = getattr(parent, "name", None)
+        if tag in ("article", "li", "tr", "td", "section", "div"):
             value = re.sub(r"\s+", " ", parent.get_text(" ", strip=True)).strip()
-            if 15 <= len(value) <= 1200:
+            if 20 <= len(value) <= 700:
                 return value
     return ""
 
@@ -85,9 +88,11 @@ def scrape(source, session):
     url = source["url"]
     found = []
     try:
-        response = session.get(url, timeout=30)
+        response = session.get(url, timeout=(15, 35))
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
+        print("SOURCE PAGE:", source["name"], "HTTP", response.status_code,
+              "bytes", len(response.content), "links", len(soup.find_all("a", href=True)))
     except Exception as error:
         print("SOURCE ERROR:", source["name"], str(error)[:220])
         return found
@@ -99,6 +104,7 @@ def scrape(source, session):
         if "rss" in kind or "atom" in kind:
             feeds.append(urljoin(url, tag["href"]))
 
+    print("SOURCE FEEDS:", source["name"], len(feeds))
     for feed_url in feeds[:3]:
         try:
             feed_response = session.get(feed_url, timeout=20)
@@ -185,7 +191,7 @@ def main():
         results = scrape(source, session)
         if results:
             responding_sources += 1
-        print(source["name"], ":", len(results), "specific notices found")
+        print("SOURCE RESULT:", source["name"], ":", len(results), "specific notices found")
         for job in results:
             old = by_url.get(job["official_url"], {})
             job["first_seen"] = old.get("first_seen", now.isoformat())
