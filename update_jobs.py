@@ -136,20 +136,37 @@ def scrape(source, session):
         except Exception as error:
             print("FEED ERROR:", feed_url, str(error)[:150])
 
+    # First read table rows as a unit. Several official portals put the
+    # recruitment title in table cells and use generic "View/Apply" link text.
+    for row in soup.find_all("tr"):
+        row_title = re.sub(r"\s+", " ", row.get_text(" ", strip=True)).strip()
+        if not row_title or not POSITIVE.search(row_title) or NEGATIVE.search(row_title):
+            continue
+        for anchor in row.find_all("a", href=True):
+            link = urljoin(url, anchor["href"].strip())
+            if not official_domain(link, url) or link.rstrip("/") == url.rstrip("/"):
+                continue
+            if not valid_notice(row_title, link):
+                continue
+            found.append({
+                "title": row_title[:220],
+                "department": source.get("category", ""),
+                "source": source["name"],
+                "official_url": link,
+                "source_page": url,
+                "last_checked": datetime.now(timezone.utc).isoformat()
+            })
+
+    # Then inspect individual links and their nearby card/article text.
     for anchor in soup.find_all("a", href=True):
         link = urljoin(url, anchor["href"].strip())
-
         if not official_domain(link, url) or link.rstrip("/") == url.rstrip("/"):
             continue
 
         title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
         context = nearby_context(anchor)
-
-        # Some official sites put the recruitment title in the surrounding
-        # table row/article rather than in the link text itself.
         if not valid_notice(title, link) and context:
             title = context
-
         if not valid_notice(title, link):
             continue
 
