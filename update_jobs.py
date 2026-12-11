@@ -25,8 +25,10 @@ POSITIVE = re.compile(
     r"assistant professor|teacher|librarian|apprentice|"
     r"forest guard|patwari|gram sevak|village development officer|"
     r"scientific officer|clerk|postal assistant|"
-    r"direct recruitment of|recruitment of [a-z])\b|"
-    r"भर्ती विज्ञप्ति|सीधी भर्ती|रिक्त पद",
+    r"direct recruitment|recruitment of|recruitment notification|"
+    r"recruitment advertisement|advertisement no\.?|"
+    r"applications? invited|vacancies? for|posts? of)\b|"
+    r"भर्ती विज्ञप्ति|सीधी भर्ती|रिक्त पद|भर्ती|विज्ञापन संख्या",
     re.I
 )
 
@@ -135,6 +137,12 @@ def scrape(source, session):
             continue
 
         title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
+        context = nearby_context(anchor)
+
+        # Some official sites put the recruitment title in the surrounding
+        # table row/article rather than in the link text itself.
+        if not valid_notice(title, link) and context:
+            title = context
 
         if not valid_notice(title, link):
             continue
