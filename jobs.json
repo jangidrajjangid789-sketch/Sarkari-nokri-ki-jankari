@@ -100,7 +100,7 @@
     "state": "All India",
     "post_name": "Senior Assistant (Civil/Electrical/Architecture), Assistant (Accounts), Junior Stenographer, Junior Assistant (General Cadre)",
     "total_posts": "46",
-    "qualification": "यह भर्ती विशेष पात्रता वाली है: संबंधित पदों के लिए SSC JE Examination 2024, SSC CGL Examination 2024, SSC Stenographer Grade-C 2024 में उपस्थित हुए और अंतिम चयन में अनुशंसित न हुए अभ्यर्थी; Senior Assistant (Architecture) के लिए GATE 2024/2025/2026 Architecture & Planning (AR) स्कोर। पदवार Engineering Degree/Diploma, Accounts/Graduation या Stenography की शर्तें लागू।",
+    "qualification": "पदवार योग्यता, आयु सीमा और चयन प्रक्रिया के लिए ITPO का मूल विज्ञापन देखें। यह Senior Assistant (Civil/Electrical/Architecture), Assistant (Accounts), Junior Stenographer और Junior Assistant (General Cadre) पदों की भर्ती है।",
     "age_limit": "पद के अनुसार सामान्यतः 27 या 28 वर्ष; आरक्षण/छूट विस्तृत विज्ञापन के अनुसार।",
     "salary": "IDA Pay Scale: ₹25,000–₹85,000 से ₹29,000–₹1,10,000 तक, पद के अनुसार।",
     "start_date": "17-10-2026",
@@ -108,10 +108,10 @@
     "fee": "विस्तृत विज्ञापन/आवेदन पोर्टल के अनुसार।",
     "selection_process": "पूर्व में आयोजित SSC परीक्षा के अंकों/मेरिट या संबंधित GATE स्कोर के आधार पर, पात्रता जाँच और दस्तावेज़ सत्यापन।",
     "official_url": "https://www.itpo.gov.in/career-at-itpo",
-    "notification_url": "https://www.itpo.gov.in/career-at-itpo",
+    "notification_url": "https://stgwebstatic.bmitpo.com/career/1f5d2111d69c9d843a445086e778ce30.pdf",
     "source": "ITPO Advertisement F.No.4-ITPO(3)/E-I/2026; official Careers page",
     "verified_on": "12-12-2026",
-    "note": "यह सामान्य खुली भर्ती नहीं है; केवल संबंधित SSC/GATE परीक्षाओं में पहले शामिल हुए और विज्ञापन की शर्तें पूरी करने वाले अभ्यर्थी पात्र हैं।"
+    "note": "ITPO की आधिकारिक Careers सूची और 30-11-2026 के corrigendum के अनुसार आवेदन की अंतिम तिथि 16-12-2026 रात 11:59 बजे तक बढ़ाई गई है। पूरा विज्ञापन पढ़कर ही पात्रता जाँचें।"
   },
   {
     "title": "MeitY Scientist B Recruitment 2026",
@@ -130,25 +130,25 @@
     "notification_url": "https://www.meity.gov.in/static/uploads/2026/11/25f10c47770171bb6677b89ccc1eadf7.pdf",
     "source": "MeitY Advertisement No. MeitY/2026/1",
     "verified_on": "12-12-2026",
-    "note": "MeitY के विज्ञापन में ऑनलाइन आवेदन पोर्टल शीघ्र शुरू होने की सूचना है; आवेदन लिंक सक्रिय होने की पुष्टि आधिकारिक वेबसाइट पर करें।"
+    "note": "आवेदन पोर्टल विज्ञापन में शीघ्र शुरू होने की सूचना है। पोर्टल सक्रिय होने की पुष्टि MeitY की आधिकारिक vacancy page पर करें।"
   },
   {
-    "title": "UPSC Specialist Grade-III & Specialist Grade-II Recruitment 2026",
-    "department": "Union Public Service Commission (UPSC), Ministry of Health & Family Welfare / NDMC",
+    "title": "ASRB ICAR Technical Assistant (T-3) & Senior Technical Assistant (T-4) Recruitment 2026",
+    "department": "Agricultural Scientists Recruitment Board (ASRB), Department of Agricultural Research & Education, ICAR",
     "state": "All India",
-    "post_name": "Specialist Grade-III (Microbiology/Bacteriology) – 6; Specialist Grade-II (Junior Scale), Radio-diagnosis – 2",
-    "total_posts": "8",
-    "qualification": "Microbiology/Bacteriology: निर्धारित MD/DNB या विज्ञापन में बताई गई संबंधित medical postgraduate qualification तथा प्रथम postgraduate degree के बाद 3 वर्ष का अनुभव। Radio-diagnosis: मान्य medical qualification और MD Radio Diagnosis/DMRD या समकक्ष PG योग्यता; निर्धारित 3 या 5 वर्ष का अनुभव।",
-    "age_limit": "Microbiology/Bacteriology: UR 40, OBC 43, SC 45 वर्ष। Radio-diagnosis: OBC 48, SC 50 वर्ष। PwBD/अन्य छूट विज्ञापन अनुसार।",
-    "salary": "7th CPC Pay Level 11 + NPA (जहाँ लागू)।",
-    "start_date": "28-11-2026",
-    "last_date": "18-12-2026 (शाम 6:00 बजे तक)",
-    "fee": "आधिकारिक UPSC विज्ञापन और आवेदन पोर्टल के निर्देश देखें।",
-    "selection_process": "Shortlisting; आवश्यकता होने पर Recruitment Test; Interview।",
-    "official_url": "https://upsconline.nic.in/",
-    "notification_url": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
-    "source": "UPSC Advertisement No. 14/2026",
+    "post_name": "Technical Assistant (T-3) – 1,254; Senior Technical Assistant (T-4) – 139",
+    "total_posts": "1393",
+    "qualification": "संबंधित Functional Group के अनुसार Graduation अनिवार्य: Agriculture/Horticulture/Agricultural Engineering, Home Science, Veterinary Science (B.V.Sc & A.H.), Fisheries (B.F.Sc.), Civil/Electrical/Electronics/Mechanical/Agricultural Engineering Diploma या Degree, Library Science, Computer Application/Computer Science/IT आदि। पदवार योग्यता Annexure-VIII में देखें।",
+    "age_limit": "21 से 30 वर्ष (आवेदन की अंतिम तिथि को); SC/ST को 5 वर्ष, OBC-NCL को 3 वर्ष और PwBD को नियमानुसार छूट।",
+    "salary": "ICAR Technical Services के लागू वेतनमान/नियमों के अनुसार; विज्ञापन में पदवार विवरण देखें।",
+    "start_date": "18-11-2026",
+    "last_date": "17-12-2026 (रात 11:59 बजे तक)",
+    "fee": "T-3 या T-4 में से एक: UR ₹300, OBC/EWS ₹150; दोनों के लिए UR ₹600, OBC/EWS ₹300; SC/ST/PwBD/महिला/Transgender/Ex-Servicemen के लिए शुल्क शून्य।",
+    "selection_process": "Preliminary CBT (qualifying) और Mains CBT; Interview नहीं होगा।",
+    "official_url": "https://asrb.gov.in/",
+    "notification_url": "https://asrb.gov.in/UserDocs/__/__6dc859e6-6651-4187-b328-648e46bb5986_Notification%20of%20Centralized%20Examination2026%20for%20the%20posts%20of%20T3%20%20T4%20in%20ICAR.pdf",
+    "source": "ASRB Notification F. No. 2(2)/2025-Exam dated 11-11-2026",
     "verified_on": "12-12-2026",
-    "note": "ये विशेषज्ञ चिकित्सा पद हैं और संबंधित उच्च चिकित्सा योग्यता व अनुभव अनिवार्य हैं; सामान्य Graduation से पात्रता नहीं बनती।"
+    "note": "कुल 1,393 पद अस्थायी हैं। उम्मीदवार केवल एक Functional Group/Subgroup चुन सकते हैं। आवेदन ASRB की आधिकारिक वेबसाइट से करें।"
   }
 ]
