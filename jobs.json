@@ -5,16 +5,17 @@
     "state": "All India",
     "post_name": "Assistant Legislative Counsel (Grade IV, Indian Legal Service)",
     "total_posts": "8",
-    "qualification": "मान्यता प्राप्त विश्वविद्यालय से Law Degree अनिवार्य; साथ में अधिसूचना में दी गई निर्धारित 7 वर्ष की न्यायिक/सरकारी कानूनी सेवा या 5 वर्ष का Law teaching/research अनुभव सहित वैकल्पिक पात्रता शर्तों में से लागू शर्त पूरी होनी चाहिए। केवल डिग्री पर्याप्त नहीं है।",
-    "age_limit": "UR/EWS: 40 वर्ष; OBC: 43 वर्ष; SC: 45 वर्ष; PwBD के लिए अधिसूचना अनुसार अतिरिक्त छूट।",
+    "qualification": "मान्यता प्राप्त विश्वविद्यालय से Law Degree अनिवार्य। इसके साथ निम्न में से कम-से-कम एक शर्त पूरी होनी चाहिए: State Judicial Service में कम-से-कम 7 वर्ष; State Legal Department में superior legal post पर कम-से-कम 7 वर्ष; Central Government में legal affairs का कम-से-कम 7 वर्ष अनुभव; Law में Master's Degree के साथ कम-से-कम 5 वर्ष teaching/research अनुभव; या कम-से-कम 30 वर्ष आयु का qualified legal practitioner (निर्धारित अवधि की कानूनी प्रैक्टिस सहित)।",
+    "age_limit": "UR/EWS: 40 वर्ष; OBC: 43 वर्ष; SC: 45 वर्ष; उपयुक्त PwBD उम्मीदवारों को नियमों के अनुसार 10 वर्ष तक अतिरिक्त छूट (अधिकतम आयु सीमा लागू)।",
     "salary": "7th CPC Pay Matrix Level 11",
     "start_date": "12-12-2026",
     "last_date": "01-01-2027 (शाम 6:00 बजे तक)",
-    "fee": "₹25; महिला, SC, ST और PwBD उम्मीदवारों के लिए शुल्क माफ।",
-    "selection_process": "UPSC द्वारा शॉर्टलिस्टिंग; आवश्यकता होने पर Recruitment Test और उसके बाद Interview।",
+    "fee": "₹25; महिला, SC, ST और PwBD उम्मीदवारों के लिए शुल्क माफ। OBC/EWS/अनारक्षित पुरुष उम्मीदवारों को शुल्क देना होगा।",
+    "selection_process": "आवेदन के आधार पर shortlisting; आयोग आवश्यकता होने पर Recruitment Test करा सकता है; चयन Interview से होगा।",
     "official_url": "https://upsconline.nic.in/",
     "notification_url": "https://upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
     "source": "UPSC Advertisement No. 15/2026",
-    "verified_on": "12-12-2026"
+    "verified_on": "12-12-2026",
+    "note": "यह पद अनुभवी कानूनी पेशेवरों के लिए है; केवल Law Degree होने से पात्रता पूरी नहीं होती।"
   }
 ]
