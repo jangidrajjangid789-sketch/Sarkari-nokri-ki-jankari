@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selection Predictor | Sarkari Naukri Ki Jankari</title>
+<meta name="description" content="Vacancy और merit list के आधार पर category-wise संभावित चयन विश्लेषण।">
+<style>
+:root{--navy:#123b70;--blue:#1767a5;--bg:#f3f6fb;--ink:#182235;--muted:#64748b;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#123b70,#1767a5);color:#fff;padding:24px 16px;text-align:center}header h1{margin:0;font-size:25px}header p{margin:8px 0 0;color:#e3efff}
+nav{background:#092747;padding:12px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.intro,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #123b700a}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px}.muted,.help{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+.btn{border:0;border-radius:8px;background:var(--navy);color:white;padding:12px 16px;font-weight:700;cursor:pointer;margin:5px 5px 0 0}.btn.alt{background:#eaf2fb;color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.upload{border:2px dashed #b7c8dc;border-radius:10px;padding:14px;background:#f9fbfe}.upload input{width:100%;margin-top:8px}
+.notice{background:#fff7e6;border-left:4px solid #e5a11b;padding:12px;border-radius:7px;color:#684f1b;font-size:13px;line-height:1.6}
+.status{margin-top:10px;padding:11px;border-radius:8px;background:#eef5ff;color:#24486f;font-size:13px;white-space:pre-wrap}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:540px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:#eef4fb;color:#24466e}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.kpi{background:#f7faff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}.kpi b{display:block;font-size:20px;color:var(--navy)}.kpi span{font-size:12px;color:var(--muted)}
+.hidden{display:none}footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>Selection Predictor</h1><p>Vacancy + Merit List → Category-wise Selection Analysis</p></header>
+<nav><a href="./">होम</a><a href="latest-jobs.html">Latest Jobs</a><a href="result.html">Results</a></nav>
+<main>
+<section class="intro"><h2>आरक्षण के अनुसार संभावित चयन विश्लेषण</h2><p class="muted">भर्ती के पदों का category-wise विवरण भरें और merit/result PDF अपलोड करें। PDF का टेक्स्ट आपके ब्राउज़र में ही पढ़ा जाएगा; फाइल किसी सर्वर पर अपलोड नहीं होती। अलग-अलग बोर्ड की PDF का फॉर्मेट अलग हो सकता है, इसलिए गणना से पहले निकाले गए उम्मीदवारों का डेटा जाँचना जरूरी है।</p></section>
+<section class="panel">
+<h2>1. भर्ती की जानकारी और पदों का विवरण</h2>
+<div class="grid">
+<div class="field"><label>भर्ती / पद का नाम</label><input id="recruitment" placeholder="जैसे RSSB शिक्षक भर्ती"></div>
+<div class="field"><label>कुल पद (वैकल्पिक)</label><input id="total" type="number" min="0" placeholder="कुल पद"></div>
+<div class="field"><label>General / UR पद</label><input class="seat" id="GEN" type="number" min="0" value="0"></div>
+<div class="field"><label>OBC पद</label><input class="seat" id="OBC" type="number" min="0" value="0"></div>
+<div class="field"><label>SC पद</label><input class="seat" id="SC" type="number" min="0" value="0"></div>
+<div class="field"><label>ST पद</label><input class="seat" id="ST" type="number" min="0" value="0"></div>
+<div class="field"><label>EWS पद</label><input class="seat" id="EWS" type="number" min="0" value="0"></div>
+<div class="field"><label>MBC / अन्य श्रेणी पद</label><input class="seat" id="MBC" type="number" min="0" value="0"></div>
+<div class="field"><label>महिला / क्षैतिज आरक्षण नोट</label><input id="horizontal" placeholder="जैसे महिला 30%, नियम/रोस्टर विवरण"></div>
+<div class="field"><label>अन्य उप-श्रेणी नोट</label><input id="subcat" placeholder="जैसे EXM, दिव्यांग आदि"></div>
+</div>
+<p class="help">यहाँ पदों की संख्या भर्ती की आधिकारिक vacancy table से भरें। महिला, EXM और दिव्यांग जैसे horizontal reservation को केवल अलग संख्या जोड़कर नहीं गिना जा सकता; उसके लिए लागू नियम/रोस्टर और उम्मीदवारों की जानकारी भी चाहिए।</p>
+</section>
+<section class="panel">
+<h2>2. Result / Merit List PDF अपलोड करें</h2>
+<div class="upload"><b>मेरिट लिस्ट PDF</b><p class="help">टेक्स्ट आधारित PDF चुनें। स्कैन की हुई image PDF में OCR की जरूरत हो सकती है।</p><input id="pdf" type="file" accept="application/pdf"></div>
+<div class="upload" style="margin-top:10px"><b>वैकल्पिक: उम्मीदवारों की CSV फाइल</b><p class="help">सबसे सटीक preview के लिए CSV में columns रखें: rank, roll, name, category, marks, gender, subcategory. PDF से टेक्स्ट निकालने में format के कारण गलती हो सकती है।</p><input id="csv" type="file" accept=".csv,text/csv"></div>
+<button class="btn" id="extract">PDF से टेक्स्ट निकालें</button><button class="btn alt" id="sample">डेमो डेटा भरें</button>
+<div class="status" id="status">अभी कोई फाइल प्रोसेस नहीं हुई है।</div>
+</section>
+<section class="panel hidden" id="previewPanel">
+<h2>3. निकाले गए उम्मीदवारों की जाँच</h2><p class="help">यह प्रारंभिक auto-detection है। यदि rank/category गलत पढ़ी गई हो तो CSV अपलोड करके सही डेटा दें।</p>
+<div class="kpis"><div class="kpi"><b id="count">0</b><span>पहचाने गए रिकॉर्ड</span></div><div class="kpi"><b id="pages">0</b><span>PDF पेज</span></div><div class="kpi"><b id="textchars">0</b><span>निकाले गए अक्षर</span></div></div>
+<div class="tablewrap"><table><thead><tr><th>Rank</th><th>Roll No.</th><th>नाम / लाइन</th><th>Category</th><th>Marks</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button class="btn" id="calculate">संभावित विश्लेषण करें</button>
+</section>
+<section class="panel hidden" id="results">
+<h2>4. Category-wise प्रारंभिक विश्लेषण</h2><div class="notice">यह गणना केवल दर्ज category seats और पहचाने गए category labels के आधार पर प्रारंभिक अनुमान है। वास्तविक चयन में UR merit migration, महिला/EXM/दिव्यांग horizontal reservation, पात्रता, tie-break, document verification, roster और आधिकारिक नियम लागू होते हैं। इसे अंतिम चयन सूची न मानें।</div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Category</th><th>Seats</th><th>Matched candidates</th><th>Category rank पर अंतिम उम्मीदवार</th><th>उसकी overall rank</th><th>अंक</th></tr></thead><tbody id="analysisRows"></tbody></table></div>
+<button class="btn" id="download">विश्लेषण CSV डाउनलोड करें</button>
+</section>
+</main>
+<footer>© 2026 Sarkari Naukri Ki Jankari · यह unofficial estimate tool है।</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=id=>document.getElementById(id);let candidates=[],pageCount=0,sourceText="",analysis=[];
+const clean=s=>(s||"").toString().trim();
+function normCat(s){let x=clean(s).toUpperCase().replace(/[^A-Z]/g,"");if(["GEN","UR","GENERAL","UNRESERVED"].includes(x))return"GEN";if(["OBC","BC"].includes(x))return"OBC";if(["SC"].includes(x))return"SC";if(["ST"].includes(x))return"ST";if(["EWS"].includes(x))return"EWS";if(["MBC"].includes(x))return"MBC";return x}
+function parseCSV(text){const parsed=Papa.parse(text,{header:true,skipEmptyLines:true,dynamicTyping:false});return parsed.data.map((r,i)=>{const keys=Object.keys(r),get=(...names)=>{let k=keys.find(a=>names.includes(a.toLowerCase().replace(/[^a-z]/g,"")));return k?clean(r[k]):""};return{rank:Number(get("rank","meritrank","overallrank"))||i+1,roll:get("roll","rollno","rollnumber"),name:get("name","candidate","candidateName"),category:normCat(get("category","cat","subcategory")),marks:get("marks","score","totalmarks"),gender:get("gender","sex"),subcategory:get("subcategory","subcat")}}).filter(x=>x.name||x.roll||x.marks)}
+function autoParse(text){const out=[];for(const raw of text.split(/\n+/)){let line=raw.replace(/\s+/g," ").trim();if(line.length<8)continue;let m=line.match(/^\s*(\d{1,6})\s+([A-Z0-9\/-]{5,})\s+(.{2,70}?)\s+(GEN|UR|GENERAL|OBC|SC|ST|EWS|MBC)\s+([0-9]{1,3}(?:\.\d{1,2})?)\s*$/i);if(m){out.push({rank:+m[1],roll:m[2],name:m[3],category:normCat(m[4]),marks:m[5]})}}return out}
+$("extract").onclick=async()=>{const file=$("pdf").files[0],csv=$("csv").files[0];try{if(csv){const t=await csv.text();candidates=parseCSV(t);pageCount=0;sourceText=t;showPreview();$("status").textContent="CSV पढ़ ली गई। "+candidates.length+" रिकॉर्ड मिले।";return}if(!file)throw Error("पहले PDF या CSV फाइल चुनें।");if(file.type!=="application/pdf")throw Error("कृपया PDF फाइल चुनें।");$("status").textContent="PDF पढ़ी जा रही है...";const data=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise;pageCount=pdf.numPages;let chunks=[];for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();const items=content.items.map(x=>({s:x.str,x:x.transform[4],y:x.transform[5]}));let grouped={};items.forEach(it=>{let y=Math.round(it.y/3)*3;(grouped[y]??=[]).push(it)});Object.keys(grouped).sort((a,b)=>b-a).forEach(y=>chunks.push(grouped[y].sort((a,b)=>a.x-b.x).map(x=>x.s).join(" ")));}sourceText=chunks.join("\n");candidates=autoParse(sourceText);showPreview();$("status").textContent="PDF के "+pageCount+" पेज पढ़े गए। "+candidates.length+" संभावित candidate rows पहचानी गईं। अगर 0 रिकॉर्ड मिले तो CSV अपलोड करें; PDF का format auto-parser से मेल नहीं खाता।"}catch(e){$("status").textContent="त्रुटि: "+e.message}}
+function showPreview(){$("previewPanel").classList.remove("hidden");$("count").textContent=candidates.length;$("pages").textContent=pageCount;$("textchars").textContent=sourceText.length;$("rows").innerHTML="";candidates.slice(0,100).forEach(c=>{let tr=document.createElement("tr");[c.rank,c.roll,c.name,c.category,c.marks].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});$("rows").append(tr)});if(!candidates.length)$("rows").innerHTML='<tr><td colspan="5">कोई structured row नहीं मिली। कृपया CSV अपलोड करें।</td></tr>'}
+$("sample").onclick=()=>{candidates=[{rank:1,roll:"10001",name:"Demo Candidate A",category:"GEN",marks:"290"},{rank:2,roll:"10002",name:"Demo Candidate B",category:"OBC",marks:"285"},{rank:3,roll:"10003",name:"Demo Candidate C",category:"SC",marks:"280"},{rank:4,roll:"10004",name:"Demo Candidate D",category:"GEN",marks:"275"},{rank:5,roll:"10005",name:"Demo Candidate E",category:"OBC",marks:"270"},{rank:6,roll:"10006",name:"Demo Candidate F",category:"ST",marks:"265"},{rank:7,roll:"10007",name:"Demo Candidate G",category:"EWS",marks:"260"},{rank:8,roll:"10008",name:"Demo Candidate H",category:"SC",marks:"255"}];pageCount=1;sourceText="DEMO";showPreview();$("status").textContent="Demo data भरा गया है। यह वास्तविक भर्ती का डेटा नहीं है।"};
+$("calculate").onclick=()=>{if(!candidates.length){$("status").textContent="पहले candidate data upload करें।";return}const cats=["GEN","OBC","SC","ST","EWS","MBC"];analysis=[];cats.forEach(cat=>{let seats=Math.max(0,Number($(cat).value)||0),list=candidates.filter(c=>normCat(c.category)===cat).sort((a,b)=>(Number(a.rank)||1e9)-(Number(b.rank)||1e9));let last=seats?list[seats-1]:null;analysis.push({cat,seats,count:list.length,lastRank:last?.rank??"",lastMarks:last?.marks??"",lastName:last?.name??""})});$("analysisRows").innerHTML="";analysis.forEach(a=>{let tr=document.createElement("tr");[a.cat,a.seats,a.count,a.lastRank||"—",a.lastRank||"—",a.lastMarks||"—"].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});$("analysisRows").append(tr)});$("results").classList.remove("hidden");$("results").scrollIntoView({behavior:"smooth"})};
+$("download").onclick=()=>{const lines=[["Category","Seats","Matched candidates","Last category rank","Marks"],...analysis.map(a=>[a.cat,a.seats,a.count,a.lastRank,a.lastMarks])];const csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="selection-analysis.csv";a.click();URL.revokeObjectURL(url)};
+</script>
+</body></html>
